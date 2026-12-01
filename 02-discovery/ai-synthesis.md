@@ -6,13 +6,13 @@
 
 ## Responses
 
-- **Moment of misery / red flag #1:** UXR-01, a 14-year heavy viewer, scrolls for twenty minutes, closes the app without watching anything, and puts on a DVD.
+- **Moment of misery / red flag #1:** UXR-04 cancelled because StreamLine "became a warehouse" and now watches both films a competitor hand-picks each week.
 
-  > *Side note:* It's the core discovery failure in its purest form: 15,000 titles, and a loyal viewer still can't find one worth watching. It tests my first assumption, that the problem is finding, not having.
+  > *Side note:* This is the story the whole initiative is built on. It's the only account that links poor discovery directly to cancelling, and the curated alternative visibly works for him. It's one person, so it's a signal to check, not proof.
 
-- **Moment of misery / red flag #2:** UXR-04 cancelled because StreamLine "became a warehouse" and now watches both films a competitor hand-picks each week.
+- **Moment of misery / red flag #2:** UXR-01, a 14-year heavy viewer, scrolls for twenty minutes, closes the app without watching anything, and puts on a DVD.
 
-  > *Side note:* It's the only account that links poor discovery directly to cancelling, and the curated alternative visibly works for them. It's one person, so it's a signal to check, not proof.
+  > *Side note:* It shows the same discovery failure before anyone leaves: 15,000 titles, and a loyal viewer still can't find one worth watching. It tests my first assumption, that the problem is finding, not having.
 
 - **Moment of misery / red flag #3:** UXR-08 waits a full minute on a spinner, gets kicked back to Home, and opens YouTube. BUG-1042 matches it: Samsung Tizen 2021+ TVs, reproducible in 7 of 10 tests.
 
@@ -80,7 +80,7 @@
 
   > *Side note:* All rated Low in the bug reports, and none appear in the interviews. Kept to one line so they don't distract from the real issues.
 
-- **Did the AI catch the specific moment of misery / pain point you found in Step 1?:** Yes, all three made it into the executive summary with their consequences intact: the DVD, the cancellation, the switch to YouTube. It also surfaced something I had underweighted: the only Critical bug is watchlist sync, which means a good pick saved on the phone can vanish before it's watched on the TV.
+- **Did the AI catch the specific moment of misery / pain point you found in Step 1?:** Yes, all three made it into the executive summary with their consequences intact: the cancellation, the DVD, the switch to YouTube. It also surfaced something I had underweighted: the only Critical bug is watchlist sync, which means a good pick saved on the phone can vanish before it's watched on the TV.
 
   > *Side note:* The test isn't just whether the moments appear, but whether the endings survive. "Users report discovery friction" would have technically caught them while losing what made them matter.
 

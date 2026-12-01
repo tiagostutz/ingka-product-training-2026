@@ -20,7 +20,7 @@ _The big-picture business risk. If the company does nothing for 12 months, what 
 
 _The specific point where the product fails the user, forcing a manual workaround (Google, spreadsheets, group texts, a competitor)._
 
-> The user scrolls for twenty minutes through 15,000 titles, closes the app without watching anything, and falls back on something outside it: a DVD, a comfort show they've seen many times, a friend's recommendation, or a curated competitor that emails them two hand-picked films a week. The films are there; nothing tells them which one is worth tonight.
+> A film lover opens StreamLine, and the rows offer more of what they've already seen: three action sequels after one action film. With 15,000 titles and nothing telling them which are worth tonight, the service feels like a warehouse: volume goes up, the quality of their evenings goes down. Their workaround is a curated competitor that emails two hand-picked films a week. They watch both, and cancel StreamLine.
 
 ## 4. Problem hook
 

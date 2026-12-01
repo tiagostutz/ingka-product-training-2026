@@ -6,16 +6,16 @@
 
 ## Responses
 
-- **Role, who are you solving for?:** A long-time subscriber (14 years, heavy viewer) who still opens StreamLine most evenings but rarely finds anything new worth watching.
-- **Goal, what is this user ultimately trying to achieve?:** Find a film worth her evening inside the service she already pays for, without spending the evening looking.
-- **Friction, the main barrier (moment of misery) stopping them:** She scrolls for twenty minutes through 15,000 titles, closes the app without watching anything, and puts on a DVD instead (UXR-01).
-- **External tools the user is forced to use:** Her own DVD shelf, the only tool she mentions (UXR-01). Her real workaround is leaving the service for the evening. Others in the research with the same problem fall back on friends' recommendations (UXR-10), comfort rewatches (UXR-03), or a curated competitor that emails two hand-picked films a week (UXR-04).
+- **Role, who are you solving for?:** A film lover, still subscribed, who feels StreamLine has turned into a warehouse and is drifting toward a curated rival.
+- **Goal, what is this user ultimately trying to achieve?:** Be handed a few films he can trust are worth his evening, without digging through volume.
+- **Friction, the main barrier (moment of misery) stopping them:** Volume went up, but the quality of his evenings went down (UXR-04). Recommendations repeat what he has already seen, like three action sequels after one action film (UXR-02, BUG-1091), and nothing tells him which of the 15,000 titles is worth tonight.
+- **External tools the user is forced to use:** A curated competitor that emails him two hand-picked films a week. He watches both, and it ends with him cancelling StreamLine (UXR-04).
 - **The process, the 3–5 manual steps they take:**
-  1. Opens StreamLine in the evening with no title in mind.
-  2. Scrolls the rows for about twenty minutes.
-  3. Finds "nothing I actually want" in 15,000 titles and closes the app without watching anything.
-  4. Goes to her DVD shelf and picks something she already owns.
-  5. Watches that. StreamLine delivered nothing that evening.
-- **Core frustration, where the process feels most "broken":** The moment she closes the app after twenty minutes. All the effort happens before she gives up, and none of it produces a film. The DVD can't surprise her, because she can only watch what she already owns. Over time, evenings like this likely make the subscription feel less worth keeping, though she doesn't say so herself.
-- **The evidence, a quote or behavior from the research:** "I open the app, scroll for like twenty minutes, and close it without watching anything. There's 15,000 titles but nothing I actually want. I ended up going back to a DVD." (UXR-01). Where this can lead, from a different, lapsed subscriber: "I cancelled last year. It became a warehouse. … A competitor emails me two hand-picked films a week and I watch both." (UXR-04)
+  1. Opens StreamLine looking for a good film.
+  2. Gets rows that repeat what he has already watched (UXR-02, BUG-1091).
+  3. Evening after evening, nothing feels worth it: "volume went up, quality of my evenings went down" (UXR-04).
+  4. Starts relying on a competitor's weekly email with two hand-picked films, and watches both (UXR-04).
+  5. Cancels StreamLine; the rival's picks now fill his evenings (UXR-04).
+- **Core frustration, where the process feels most "broken":** The moment the service shows it doesn't know him: one action film in, three sequels out. "I'm not a genre, I'm a person" (UXR-02). From there, StreamLine is just a big library with no voice, and a rival with two films a week and a point of view wins him over.
+- **The evidence, a quote or behavior from the research:** "I cancelled last year. It became a warehouse. Volume went up, quality of my evenings went down. A competitor emails me two hand-picked films a week and I watch both." (UXR-04). And from a film buff who is still subscribed: "I miss when a human curator would surface a hidden gem." (UXR-02)
 - **Journey map, a shareable link or the map file you committed:** [journey-map.md](journey-map.md)
