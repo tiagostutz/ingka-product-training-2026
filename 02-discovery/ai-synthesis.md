@@ -4,39 +4,31 @@
 > Do the lab in the **Module 2 · Exercise 1 Guide** (linked from the Module 2 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
 > It feeds the **Research & Competitive Analysis** slide of your Module 6 final deck, alongside `competitive-and-journey.md`.
 
-## Scenario, provenance & strategic context
+## Context
 
-**Scenario A: StreamLine Spotlight.** Source: the StreamLine sample dataset in *Module 2 · Exercise 1 Guide, Product Management.pdf*, pages 2–4: 12 user-research notes and 10 bug reports. This is practice data, not research we conducted. GitHub Copilot produced the synthesis instead of Claude; a separate fresh agent audits it below.
+**Scenario A: StreamLine Spotlight.** The data is the practice set from the Module 2 · Exercise 1 Guide: 12 user-research notes and 10 bug reports, copied in the [appendix](#appendix--the-data). I used GitHub Copilot instead of Claude, with the guide's Lead PM prompt and my Module 1 work ([problem hook](../01-product-thinking/problem-hook.md), [persona sessions](../persona-sessions.md)) as background.
 
-**North-star intent, not a finalized metric:** help discovery-focused subscribers find films they feel are worth their evening inside StreamLine, and investigate whether that restores subscription value. Faster playback, more browsing, or more Spotlight visits alone do not establish success or retention.
+**What I'm trying to learn:** can discovery-focused subscribers find films worth their evening inside StreamLine, and does that make the subscription feel worth keeping?
 
-Context comes from [the problem hook](../01-product-thinking/problem-hook.md) and [the simulated persona sessions](../persona-sessions.md). Those sessions are hypotheses, not additional research observations. The overlap between discovery-focused viewers and the highest-value subscriber segment remains unvalidated.
+One caveat for the whole document: this is a small practice sample. It shows what goes wrong, not how often.
 
-- **Primary discovery lenses:** Marta needs trusted choices; Daniel needs renewed subscription value; Sofia needs classics made visible; Elena needs meaningful film context, but her subscriber value is not established.
-- **Secondary lenses:** Priya needs niche relevance; Lucas needs group agreement; Grace needs an approachable starting point. Their different needs do not justify adding features to this exercise.
-- **Guardrail lenses:** Tom & Lisa need fast family viewing and access to kids' content; Ahmed needs to reach trending titles; Noah needs uninterrupted access to "Continue watching." The sample does not establish that these journeys have already been harmed by Spotlight.
+## Step 1 · Assumptions & moments of misery
 
-Identical names in the sample and the personas do not identify the same people: for example, UXR-01's Priya is not the Documentary Hunter persona, and UXR-04's Tom is not the Family Default persona.
+My assumptions, from Module 1:
 
-## Step 1 · Assumptions & manual baseline
+1. Struggling to find something good contributes to people giving up and cancelling; it's not only about price or missing titles.
+2. People want recommendations they trust and that surprise them, not more of the same.
+3. Technical failures can stop people watching even after they've chosen something.
 
-The guide asks for assumptions before reading the data. Here they are documented retrospectively from our Module 1 discussion and the baseline already proposed in this session; this is not a claim of an independent, pre-read human exercise.
+I picked the three moments below with Copilot's help before running the synthesis, so the comparison in Step 3 is less independent than the exercise intends.
 
-1. Discovery friction contributes to abandonment and cancellation, rather than dissatisfaction being mainly about price or missing content.
-2. Viewers want trusted, varied recommendations rather than more near-duplicates of what they already watched.
-3. Technical failures can prevent successful viewing even after someone has chosen a film.
-
-### Responses: moments of misery
-
-- **Moment of misery / red flag #1:** **UXR-01:** A heavy viewer scrolls for about twenty minutes, closes the app without watching, and returns to a DVD. The specific failure is an abandoned viewing session, not simply a large catalogue or slow browsing.
-- **Moment of misery / red flag #2:** **UXR-04:** A lapsed subscriber reports cancelling because the service became a "warehouse"; they now watch both films recommended weekly by a curated competitor. This is one reported link between discovery dissatisfaction and cancellation, not proof of population-wide churn causality or high subscriber value.
-- **Moment of misery / red flag #3:** **UXR-08 + BUG-1042:** A viewer waits about a minute on a loading spinner, is returned to Home, gives up, and opens YouTube. The matching High-severity playback report identifies Samsung Tizen 2021+ and reproduction in 7/10 attempts; that is a test reproduction rate, not the share of subscribers affected.
+- **Moment of misery / red flag #1:** UXR-01 scrolls for twenty minutes, closes the app without watching anything, and puts on a DVD instead.
+- **Moment of misery / red flag #2:** UXR-04 cancelled because StreamLine "became a warehouse" and now watches both films a competitor hand-picks for them each week. It's one person, but it's exactly the story Spotlight is built on.
+- **Moment of misery / red flag #3:** UXR-08 waits a full minute on a spinner, gets kicked back to Home, and opens YouTube. BUG-1042 matches: Samsung Tizen 2021+ TVs, reproducible in 7 of 10 test attempts.
 
 ## Step 2 · Prompt & synthesis
 
-### Provided Lead PM prompt
-
-The guide's prompt is reproduced below. The Input Data placeholder is supplied by the source evidence appendix in this document.
+The guide's prompt, unchanged:
 
 > Role: You are a Lead Product Manager. You have been provided with raw user interview notes and bug reports.
 >
@@ -52,70 +44,69 @@ The guide's prompt is reproduced below. The Input Data placeholder is supplied b
 > - Maintain a professional, objective, analytical tone.
 > - Aggregate low-priority items into a single line titled "Minor Technical Debt."
 >
-> Input Data:
-> [Pick Scenario A or B above, your dataset drops in here]
+> Input Data: the StreamLine dataset in the appendix.
 
-**Additional context boundary:** use the Module 1 strategy and persona sessions to interpret relevance, not as evidence of observed behaviour. Do not invent prevalence, retention effects, a North Star metric, or new features. Preserve abandonment and workarounds when compressing the evidence.
+I added one instruction: use the Module 1 strategy and personas as background, not as evidence.
 
-### Product Health & Insights Summary (GitHub Copilot's output)
+### Product Health & Insights Summary (GitHub Copilot's output, refined in Step 3)
 
 #### Executive Summary
 
-The sample shows two barriers to worthwhile viewing: subscribers struggle to identify appealing films, while playback and cross-device failures can interrupt viewing even after a choice is made. Reported consequences include twenty minutes of browsing followed by a return to a DVD, a cancellation account contrasting StreamLine with a curated competitor, and a minute-long playback wait followed by a switch to YouTube. These observations are consistent with Spotlight's discovery concern, but neither establish how common the problems are nor prove that editorial curation would improve retention; technical reliability remains a separate condition for successful viewing.
+StreamLine is failing viewers in two places: they struggle to find something worth watching, and when they do, the technology sometimes stops them from watching it. In this sample, one viewer scrolled for twenty minutes and went back to a DVD, a former subscriber left for a service that sends two hand-picked films a week, and another gave up after a minute of buffering and opened YouTube. The only Critical issue is technical (saved titles don't sync between phone and TV), so fixing discovery alone would leave a major gap.
 
 #### Thematic Synthesis
 
-Severity labels for bug-backed issues follow the supplied reports. Labels for qualitative-only issues are analytical judgments about the described consequence, not measured prevalence or source-assigned incident severity.
+Bug severities come from the bug reports. For research-only items, the severity is my call.
 
-##### Discovery & recommendation trust
+##### Discovery & trust
 
-Catalogue volume does not consistently translate into a confident choice in these accounts. Repetitive recommendations, weak descriptive search, and limited ways to express intent leave some viewers browsing unsuccessfully or relying on familiar content and outside sources.
+There are 15,000 titles, but viewers don't trust the app to point them to something good. Recommendations repeat themselves, search only works for exact titles, there's no way to browse by mood, and autoplay trailers make browsing loud.
 
-- **High:** Browsing can end without viewing: UXR-01 describes twenty minutes of scrolling before returning to a DVD; UXR-03 avoids discovery and rewatches four comfort shows. UXR-04 reports cancelling and moving to a competitor whose two weekly hand-picked films they watch.
-- **High:** Recommendations are perceived as repetitive and insufficiently trustworthy: BUG-1091 reports near-duplicate franchise suggestions, matching UXR-02's unwanted action sequels and wish for a human-selected hidden gem. UXR-10 trusts friends more than the algorithm; that does not establish trust in StreamLine's editors.
-- **Medium:** Expressing viewing intent is difficult: BUG-1080 and UXR-07 describe irrelevant results for descriptive queries, while UXR-09 wants mood-based browsing. Three of six participants in UXR-12 report choice-related anxiety and would prefer someone to identify a good option; that small-group count is not a population estimate.
+- **High (my call):** Browsing ends without watching anything. UXR-01 scrolled for twenty minutes and put on a DVD.
+- **High (my call):** People stop exploring, or leave. UXR-03 rewatches the same four comfort shows because discovery "feels like a chore"; UXR-04 cancelled and now watches both films a competitor hand-picks each week.
+- **High:** Recommendations feel repetitive. "Because you watched" suggests near-duplicates from the same franchise (BUG-1091); UXR-02 got three action sequels and misses a human curator; UXR-10 trusts friends more than the algorithm.
+- **Medium:** It's hard to say what you want. Search fails on descriptions like "slow quiet French drama" (BUG-1080, UXR-07); UXR-09 wants to browse by mood; three of six people in an older focus group find the choice stressful and want to be told what's good tonight (UXR-12).
+- **Medium:** Browsing is disruptive. Trailers autoplay at full volume and can't be switched off (BUG-1077); UXR-05 muted the whole TV.
 
 ##### Cross-device continuity
 
-Saving a choice and continuing an unfinished film are unreliable across devices in the supplied accounts. This undermines both the transition from discovery to playback and the ability to finish something already chosen.
+Picking something on one device and watching on another is unreliable, so a good choice can get lost before anyone presses play.
 
-- **Critical:** Watchlist sync failure loses access to an intended film: UXR-06 saves a title on mobile, cannot find it on TV, and never rediscovers it. BUG-1058 records 340+ support tickets this quarter; tickets do not establish 340 distinct affected users.
-- **High:** Playback progress is not preserved between devices: UXR-11's documentary restarts from zero after being paused at 40 minutes and is never finished. BUG-1061 identifies this as a top driver of "couldn't finish" complaints, without quantifying the rate.
+- **Critical:** The watchlist doesn't sync between mobile and TV, with 340+ support tickets this quarter (BUG-1058). UXR-06 saved a film on the train and never found it again.
+- **High:** Playback position isn't saved across devices, the top driver of "couldn't finish" complaints (BUG-1061). UXR-11's documentary restarted from zero, and she never finished it.
 
-##### Playback & access stability
+##### Playback & performance
 
-Technical friction ranges from a slow start to a failure that prevents playback altogether. A suitable recommendation cannot remove these barriers.
+Some failures stop viewing completely, and then good discovery doesn't matter.
 
-- **High:** BUG-1042 returns playback to Home after roughly 60 seconds of buffering on Samsung Tizen 2021+; reproduction is 7/10 attempts. UXR-08 describes a matching sequence and switches to YouTube, while the bug report also records users giving up and switching apps.
-- **Medium:** BUG-1110 reports an average 11-second cold start on older TVs, perceived as slow. This is access friction, not evidence that those viewers cancel.
+- **High:** On Samsung Tizen 2021+ TVs, playback drops back to Home after about a minute of buffering, reproducible in 7 of 10 tests (BUG-1042). UXR-08 gave up and opened YouTube.
+- **Medium:** The app takes 11 seconds on average to open on older TVs (BUG-1110).
 
-##### Browsing disruption
+**Minor Technical Debt (Low):** subtitles drift on films over 90 minutes (BUG-1099), thumbnails fail on slow connections (BUG-1104), and finished titles linger in "Continue Watching" for up to 48 hours (BUG-1121).
 
-Unexpected trailer audio interrupts evaluation of a title before a viewer has decided what to watch.
+## Step 3 · Audit, compare & refine
 
-- **Medium:** BUG-1077 reports full-volume autoplay ignoring the previous volume setting and no setting to disable it. UXR-05 describes five interruptions in one session and muting the entire TV, a concrete workaround rather than merely a dislike of trailers.
+The first version got the facts right. An independent review found the problems below, and I fixed them in the summary above.
 
-##### Minor technical debt
+- **Did the AI catch the specific moment of misery / pain point you found in Step 1?:** Yes, all three are in the summary. But since Copilot helped me pick them, this check proves less than it should.
+- **Did it smooth over a critical frustration into a generic bullet point?:** A little. The first version put UXR-03 (rewatching comfort shows) and UXR-04 (cancelling) under "browsing ends without watching". Both are real pain, but a different pain: giving up on exploring, and leaving. I split them out.
+- **Did the AI try to suggest features or a roadmap despite the constraints?:** No features or roadmap. But it did lean towards our own strategy (see leak #2).
+- **Logic leak / hallucination #1:** Made-up severity. It rated research-only problems "High", on the same scale as the engineering-rated bugs, with nothing behind the rating. I kept the ratings but marked them as my call.
+- **Logic leak / hallucination #2:** Confirmation bias. The first executive summary said the findings were "consistent with Spotlight's discovery concern". That's our own solution sneaking into what should be a neutral health check, so I removed it.
 
-The supplied Low-severity reports concern presentation and completion-state accuracy rather than the central discovery and cross-device failures.
+### What this means for Spotlight
 
-- **Low — Minor Technical Debt:** Intermittent subtitle drift of about two seconds on titles longer than 90 minutes (BUG-1099), missing cover thumbnails on slow connections (BUG-1104), and finished titles remaining in "Continue Watching" for up to 48 hours (BUG-1121).
+My interpretation, not part of the AI output:
 
-## Step 3 · Independent audit, comparison & refinement
+- **The data backs the problem, not the solution.** People do struggle to find good films, and one person left for curated picks. Nothing here shows that editors would keep people subscribed; that still needs testing.
+- **The biggest risk to Spotlight is technical.** If Marta or Daniel save a Spotlight pick on their phone and it's missing on the TV (BUG-1058), the discovery is wasted. Spotlight only works if pick → save → watch works.
+- **The guardrail starts from a weak baseline.** Noah and Tom & Lisa rely on "Continue watching", and lost playback positions (BUG-1061) and stale finished titles (BUG-1121) already hurt that row before Spotlight exists.
 
-**Audit record:** A fresh, read-only agent, `module2-independent-audit`, compared the document with the original PDF, all 12 UXR notes and 10 bug reports, the three baseline moments, the supplied prompt, and the strategy/persona context. Round 1 found no material accuracy or scope issues; no synthesis revisions or further rounds were warranted. This is an independent AI audit, not the learner's personal review, and does not validate real users or retention.
+**Reflection:** The AI got the facts right, but I had to catch it grading problems without evidence and quietly cheering for our own idea.
 
-- **Did the AI catch the specific moment of misery / pain point you found in Step 1?:** Yes. All three remain explicit: twenty minutes of browsing followed by a DVD; one cancellation account contrasting StreamLine with two weekly curated films; and a minute-long playback failure followed by YouTube. The 7/10 figure remains a bug reproduction rate, not prevalence.
-- **Did it smooth over a critical frustration into a generic bullet point?:** No material smoothing was found. Abandonment, cancellation, a lost saved choice, an unfinished documentary, and muting the entire TV remain concrete consequences rather than generic "UX issues."
-- **Did the AI try to suggest features or a roadmap despite the constraints?:** No. Mood browsing and human curation appear as reported user wishes, not feature recommendations. Persona context remains separate from the synthesis and does not become a roadmap.
-- **Logic leak / hallucination #1:** None found. The cancellation account is not generalized into proven churn causality, and the synthesis does not claim that curation will improve retention.
-- **Logic leak / hallucination #2:** None found. Simulated persona hypotheses are not presented as observed research; support tickets, reproduction attempts, and the small focus-group count are not converted into affected-user totals or population prevalence.
+## Appendix · the data
 
-**Reflection for personal review:** Judgment is needed to weigh severity and strategic relevance without treating a satisfying film discovery as proof of subscription retention.
-
-## Source evidence appendix · supplied practice dataset
-
-This appendix is input evidence, not part of the executive synthesis. Research quotations are reproduced from the guide; bug descriptions retain the supplied scope, severity, and numbers. Labels are retained for traceability, not for linking participants to the proto-personas.
+Practice data from the course guide, copied as given. Names that match my personas are coincidences: UXR-01's Priya is not the Documentary Hunter, and UXR-04's Tom is not the Family Default dad.
 
 ### User-research notes
 

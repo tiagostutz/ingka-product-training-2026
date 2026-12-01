@@ -26,13 +26,13 @@ _The specific point where the product fails the user, forcing a manual workaroun
 
 _One urgent sentence fusing the business risk and the user pain, your pitch for why this is the most important thing to work on right now._
 
-> Our highest-value subscribers can't find what's worth watching in 15,000 titles, so they're cancelling for curated rivals; every month we wait, we lose revenue and our biggest advantage becomes an expensive warehouse.
+> Our highest-value subscribers can't find what's worth watching in 15,000 titles, and some are leaving for curated rivals; every month we wait, we lose revenue and our biggest advantage becomes an expensive warehouse.
 
 ## 5. Value proposition
 
 _Who it's for, the new value, and why it's urgent to launch now._
 
-> For **our highest-value subscribers who care about discovery**, we will **offer Spotlight: a small weekly set of films chosen by editors, each with one line on why it's worth watching, so they find films they trust inside StreamLine instead of searching elsewhere**, because **they're already cancelling for curated rivals, and since Spotlight uses the library we already own, we can test it with no new content spend, without replacing the main recommendations or making existing viewing paths harder**.
+> For **our highest-value subscribers who care about discovery**, we will **offer Spotlight: a small weekly set of films chosen by editors, each with one line on why it's worth watching, so they find films they trust inside StreamLine instead of searching elsewhere**, because **some are already leaving for curated rivals, and since Spotlight uses the library we already own, we can test it with no new content spend, without replacing the main recommendations or making existing viewing paths harder**.
 
 **Why human picks? (key hypothesis, not yet proven)**
 
