@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root{
+    --ink:#0F172A; --body:#334155; --muted:#64748B; --hair:#E2E8F0; --line:#CBD5E1;
+    --bg:#FAFAF7; --card:#FFFFFF;
+    --focus:#1D4ED8; --focus-soft:#EEF3FF;
+    --open:#B45309; --open-soft:#FFF6E8;
+    --found:#0F766E; --found-soft:#E9F7F5;
+    --parked:#94A3B8; --parked-soft:#F1F5F9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1600px;height:900px;background:var(--bg);overflow:hidden}
+  body{font-family:-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color:var(--ink);
+       -webkit-font-smoothing:antialiased;position:relative}
+
+  header{position:absolute;left:48px;top:40px;right:48px;display:flex;justify-content:space-between;align-items:flex-end}
+  .eyebrow{font-size:12px;letter-spacing:.16em;font-weight:600;color:var(--muted);text-transform:uppercase}
+  h1{font-family:-apple-system,"SF Pro Display","Helvetica Neue",sans-serif;font-size:34px;font-weight:700;letter-spacing:-.02em;margin-top:8px}
+  .sub{font-size:16px;color:var(--body);margin-top:6px}
+  .rule{position:absolute;left:48px;right:48px;top:150px;height:1px;background:var(--hair)}
+
+  .legend{display:flex;gap:18px;font-size:12px;color:var(--muted);align-items:center}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:10px;height:10px;border-radius:50%}
+
+  .node{position:absolute;background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:18px 20px;
+        box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.05)}
+  .kicker{font-size:11px;letter-spacing:.14em;font-weight:700;text-transform:uppercase;color:var(--muted)}
+  .title{font-size:19px;font-weight:700;letter-spacing:-.01em;margin-top:6px;line-height:1.2}
+  .text{font-size:13.5px;line-height:1.45;color:var(--body);margin-top:8px}
+  .pill{position:absolute;top:16px;right:16px;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+        padding:4px 9px;border-radius:999px}
+  .p-focus{color:var(--focus);background:var(--focus-soft)}
+  .p-open{color:var(--open);background:var(--open-soft)}
+  .p-found{color:var(--found);background:var(--found-soft)}
+  .p-parked{color:#64748B;background:var(--parked-soft)}
+
+  #risk{left:48px;top:250px;width:300px;height:400px;background:var(--ink);border:none;color:#fff;padding:26px 26px}
+  #risk .kicker{color:#94A3B8}
+  #risk .title{font-size:27px;line-height:1.15;margin-top:12px;color:#fff}
+  #risk .text{color:#CBD5E1;font-size:14.5px;margin-top:14px}
+  #risk .stat{position:absolute;left:26px;right:26px;bottom:24px;border-top:1px solid rgba(255,255,255,.14);padding-top:16px}
+  #risk .stat b{display:block;font-size:30px;font-weight:700;letter-spacing:-.02em;color:#fff}
+  #risk .stat small{font-size:12.5px;color:#94A3B8;line-height:1.4;display:block;margin-top:4px}
+
+  #leverA{left:400px;top:182px;width:300px;height:140px}
+  #leverB{left:400px;top:478px;width:300px;height:178px;border:1.5px solid var(--focus)}
+
+  #parked{left:752px;top:182px;width:330px;height:140px;background:#FBFBFC;border-style:dashed;border-color:var(--line)}
+  #parked .title{color:#475569}
+  #win{left:752px;top:396px;width:330px;height:150px;border-left:4px solid var(--open)}
+  #keep{left:752px;top:608px;width:330px;height:150px;border-left:4px solid var(--focus)}
+
+  #disc{left:1134px;top:182px;width:418px;height:362px;border:1.5px solid var(--focus);background:linear-gradient(180deg,#FFFFFF 0%,#F7F9FF 100%)}
+  #sync{left:1134px;top:560px;width:418px;height:92px;border-left:4px solid var(--found)}
+  #play{left:1134px;top:666px;width:418px;height:92px;border-left:4px solid var(--found)}
+  #sync .title,#play .title{font-size:16px;margin-top:4px}
+  #sync .text,#play .text{margin-top:4px;font-size:13px}
+
+  blockquote{font-size:14px;line-height:1.4;color:var(--ink);border-left:2px solid var(--focus);padding:2px 0 2px 12px;margin-top:12px;}
+  blockquote cite{display:block;font-style:normal;font-size:11.5px;color:var(--muted);margin-top:3px}
+  .bet{margin-top:14px;background:var(--focus);color:#fff;border-radius:10px;padding:12px 14px}
+  .bet .k{font-size:10.5px;letter-spacing:.14em;font-weight:700;text-transform:uppercase;opacity:.75}
+  .bet .t{font-size:15px;font-weight:700;margin-top:3px}
+  .bet .d{font-size:12.5px;line-height:1.4;opacity:.92;margin-top:3px}
+
+  footer{position:absolute;left:48px;right:48px;bottom:34px;height:58px;display:flex;align-items:center;gap:28px;
+         border-top:1px solid var(--hair);padding-top:16px}
+  .rulebox{font-size:13px;color:var(--body)}
+  .rulebox b{color:var(--ink)}
+  .steps{margin-left:auto;display:flex;gap:22px;font-size:13px;color:var(--body)}
+  .steps span{display:flex;align-items:center;gap:8px}
+  .num{width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:11.5px;font-weight:700;
+       display:inline-flex;align-items:center;justify-content:center;font-style:normal}
+
+  svg{position:absolute;inset:0;width:1600px;height:900px;pointer-events:none}
+</style>
+</head>
+<body>
+<svg id="wires"></svg>
+
+<header>
+  <div>
+    <div class="eyebrow">StreamLine · Strategic map</div>
+    <h1>Fix discovery to keep our most valuable subscribers</h1>
+    <div class="sub">We compared every way to remove the 12-month risk and chose the one with evidence behind it, the fastest result and the lowest cost.</div>
+  </div>
+  <div class="legend">
+    <span><i class="dot" style="background:var(--focus)"></i>Our bet</span>
+    <span><i class="dot" style="background:var(--found)"></i>Foundation</span>
+    <span><i class="dot" style="background:var(--open)"></i>Open question</span>
+    <span><i class="dot" style="background:var(--parked)"></i>Parked</span>
+  </div>
+</header>
+<div class="rule"></div>
+
+<div class="node" id="risk">
+  <div class="kicker">The 12-month risk</div>
+  <div class="title">If we do nothing, we lose our only advantage.</div>
+  <div class="text">Churn is rising in our highest-value segment. They leave for curated rivals, and StreamLine becomes a commodity catalogue competing on price.</div>
+  <div class="stat"><b>15,000 titles</b><small>…and loyal viewers still can't find one worth watching.</small></div>
+</div>
+
+<div class="node" id="leverA">
+  <div class="kicker">Lever 1</div>
+  <div class="title">Cut catalogue cost</div>
+  <div class="text">Compare each title's cost with who watches it and what they pay.</div>
+</div>
+
+<div class="node" id="leverB">
+  <span class="pill p-focus">Focus</span>
+  <div class="kicker" style="color:var(--focus)">Lever 2</div>
+  <div class="title">Protect &amp; grow the customer base</div>
+  <div class="text">Two battles: keep the subscribers we have, and win the ones we don't.</div>
+</div>
+
+<div class="node" id="parked">
+  <span class="pill p-parked">Parked</span>
+  <div class="kicker">Evidence check</div>
+  <div class="title">Not a churn lever</div>
+  <div class="text">Price doesn't show up in user complaints. Lower costs raise the margin but won't keep customers.</div>
+</div>
+
+<div class="node" id="win">
+  <span class="pill p-open">Open question</span>
+  <div class="kicker">Acquisition</div>
+  <div class="title">Win new customers</div>
+  <div class="text">Market size unknown. Next: size the total market vs. our share. Is this a churn battle or an acquisition battle?</div>
+</div>
+
+<div class="node" id="keep">
+  <span class="pill p-focus">Evidence</span>
+  <div class="kicker">Retention</div>
+  <div class="title">Keep the subscribers we have</div>
+  <div class="text">User research shows why people stop watching or leave: three drivers.</div>
+</div>
+
+<div class="node" id="disc">
+  <span class="pill p-focus">Our bet</span>
+  <div class="kicker" style="color:var(--focus)">Driver 1 · Discovery &amp; trust</div>
+  <div class="title">Viewers can't find what's worth watching</div>
+  <blockquote>Scrolled for 20 minutes, closed the app and put on a DVD instead.<cite>14-year subscriber · user research UXR-01</cite></blockquote>
+  <blockquote>Cancelled because StreamLine “became a warehouse”. Now watches the 2 films a rival hand-picks each week.<cite>Former subscriber · user research UXR-04</cite></blockquote>
+  <div class="bet">
+    <div class="k">The bet</div>
+    <div class="t">Spotlight: a weekly set picked by editors</div>
+    <div class="d">Each film comes with one reason to watch it. Built on the library we already own: no new content spend, no machine learning.</div>
+  </div>
+</div>
+
+<div class="node" id="sync">
+  <span class="pill p-found">Foundation</span>
+  <div class="kicker">Driver 2 · Continuity</div>
+  <div class="title">Saved picks get lost between phone and TV</div>
+  <div class="text">Critical bug · 340+ support tickets this quarter</div>
+</div>
+
+<div class="node" id="play">
+  <span class="pill p-found">Foundation</span>
+  <div class="kicker">Driver 3 · Playback</div>
+  <div class="title">A great pick is wasted if it won't play</div>
+  <div class="text">Samsung TVs fail after ~1 min of buffering · 7 in 10 tests</div>
+</div>
+
+<footer>
+  <div class="rulebox"><b>Decision rule:</b> backed by evidence · fastest to impact · lowest cost</div>
+  <div class="steps">
+    <span><i class="num">1</i>Size the market</span>
+    <span><i class="num">2</i>Confirm cancellation reasons by segment</span>
+    <span><i class="num">3</i>Test Spotlight with vs. without the editor's reason</span>
+  </div>
+</footer>
+
+<script>
+  const svg = document.getElementById('wires');
+  const ns = 'http://www.w3.org/2000/svg';
+  const box = id => document.getElementById(id).getBoundingClientRect();
+  function wire(a, b, style) {
+    const r1 = box(a), r2 = box(b);
+    const x1 = r1.right, y1 = r1.top + r1.height / 2;
+    const x2 = r2.left, y2 = r2.top + r2.height / 2;
+    const mx = (x1 + x2) / 2;
+    const p = document.createElementNS(ns, 'path');
+    p.setAttribute('d', `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`);
+    p.setAttribute('fill', 'none');
+    p.setAttribute('stroke', style.c);
+    p.setAttribute('stroke-width', style.w);
+    p.setAttribute('stroke-linecap', 'round');
+    if (style.d) p.setAttribute('stroke-dasharray', style.d);
+    svg.appendChild(p);
+    const c = document.createElementNS(ns, 'circle');
+    c.setAttribute('cx', x2); c.setAttribute('cy', y2); c.setAttribute('r', 3.5);
+    c.setAttribute('fill', style.c);
+    svg.appendChild(c);
+  }
+  const focus = { c: '#1D4ED8', w: 2.5 };
+  const grey = { c: '#CBD5E1', w: 1.75 };
+  const dashed = { c: '#CBD5E1', w: 1.75, d: '5 6' };
+  wire('risk', 'leverA', grey);
+  wire('risk', 'leverB', focus);
+  wire('leverA', 'parked', dashed);
+  wire('leverB', 'win', grey);
+  wire('leverB', 'keep', focus);
+  wire('keep', 'disc', focus);
+  wire('keep', 'sync', grey);
+  wire('keep', 'play', grey);
+</script>
+</body>
+</html>
