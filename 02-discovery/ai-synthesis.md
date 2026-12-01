@@ -78,7 +78,7 @@
 
   **Minor Technical Debt (Low):** subtitles drift on films over 90 minutes (BUG-1099), thumbnails fail on slow connections (BUG-1104), and finished titles linger in "Continue Watching" for up to 48 hours (BUG-1121).
 
-  > *Side note:* All rated Low in the bug reports and None appear in the interviews. Kept to one line so they don't distract from the real issues.
+  > *Side note:* All rated Low in the bug reports, and none appear in the interviews. Kept to one line so they don't distract from the real issues.
 
 - **Did the AI catch the specific moment of misery / pain point you found in Step 1?:** Yes, all three made it into the executive summary with their consequences intact: the DVD, the cancellation, the switch to YouTube. It also surfaced something I had underweighted: the only Critical bug is watchlist sync, which means a good pick saved on the phone can vanish before it's watched on the TV.
 
