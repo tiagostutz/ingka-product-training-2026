@@ -29,8 +29,14 @@ h1, h2, h3 { font-family: Manrope, system-ui, sans-serif; line-height: 1.1; lett
 p { max-width: 62ch; }
 
 .workspace { display: grid; align-items: start; }
-.preview-jump { min-height: 2.75rem; display: flex; align-items: center; justify-content: flex-end; padding: .35rem 1.25rem; background: var(--desk); }
-.preview-jump a, .panel a { color: inherit; text-underline-offset: .2em; }
+.comparison { display: grid; gap: .45rem; padding: .65rem 1.25rem; background: var(--desk); }
+.comparison-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem; }
+.comparison-switch button { min-height: 2.75rem; border: 1px solid var(--ink); background: var(--paper); font-weight: 750; }
+.comparison-switch button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.comparison-switch button:hover { text-decoration: underline; text-underline-offset: .18em; }
+.comparison-switch button:focus-visible { outline-color: var(--ink); outline-offset: 2px; }
+.comparison p { font-size: .83rem; line-height: 1.25rem; color: var(--muted); min-height: 2.5rem; }
+.panel a { color: inherit; text-underline-offset: .2em; }
 .app { min-width: 0; }
 .masthead { display: flex; justify-content: space-between; align-items: center; gap: .75rem; background: var(--ink); color: var(--paper); padding: 1rem 1.25rem; }
 .wordmark { font-weight: 850; font-size: 1.25rem; letter-spacing: -.055em; }
@@ -80,8 +86,8 @@ select { display: block; max-width: 100%; min-height: 2.75rem; margin-top: .35re
 
 @media (min-width: 49rem) {
   body { background: var(--desk); }
-  .workspace { grid-template-columns: minmax(0, 29rem) minmax(14rem, 20rem); width: fit-content; max-width: calc(100% - 3rem); gap: 2rem; margin: 2rem auto; }
-  .app { background: var(--paper); border: 1px solid var(--ink); }
-  .preview-jump { display: none; }
-  .panel { border-top: 2px solid var(--ink); position: sticky; top: 2rem; }
+  .workspace { grid-template-columns: minmax(0, 29rem) minmax(14rem, 20rem); width: fit-content; max-width: calc(100% - 3rem); gap: .5rem 2rem; margin: 2rem auto; }
+  .app { grid-column: 1; grid-row: 2; background: var(--paper); border: 1px solid var(--ink); }
+  .comparison { padding-inline: 0; }
+  .panel { grid-column: 2; grid-row: 2; border-top: 2px solid var(--ink); position: sticky; top: 2rem; }
 }

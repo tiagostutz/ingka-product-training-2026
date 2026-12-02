@@ -14,8 +14,8 @@ const signal = {
 };
 const bridge = { id: 'bridge', title: 'Northbound', position: '38:12', remaining: '42 min left' };
 const fixtures = {
-  treatment: { label: 'Treatment · Spotlight higher', description: 'Spotlight follows Continue Watching, before Trending.' },
-  control: { label: 'Control concept · Spotlight lower', description: 'Same films and notes, but Trending comes before Spotlight. The exact live Home order is not verified.' },
+  treatment: { description: 'Spotlight follows Continue Watching, before Trending.' },
+  control: { description: 'Trending comes before Spotlight.' },
   empty: { label: 'Fallback · No weekly picks', description: 'Spotlight is omitted. Continue Watching and Trending stay in place.' },
   unavailable: { label: 'Fallback · Playback unavailable', description: 'Try playing Late Signal, then choose The Quiet Harbour instead.' }
 };
@@ -53,6 +53,9 @@ function art(film) {
 
 function App() {
   const [view, setView] = useState({ fixture: 'treatment', screen: 'home', film: null, blocked: false, returnTo: null });
+  function showFixture(fixture) {
+    setView({ fixture, screen: 'home', film: null, blocked: false, returnTo: null });
+  }
   function navigate(screen, film = null) {
     setView({ ...view, screen, film, blocked: false, returnTo: screen === 'home' ? view.film?.id : null });
   }
@@ -105,17 +108,25 @@ function App() {
   }
 
   return h('div', { class: 'workspace' },
-    h('div', { class: 'preview-jump' }, h('a', { href: '#preview' }, 'Preview options')),
+    h('section', { class: 'comparison', 'aria-label': 'Compare Spotlight placement' },
+      h('div', { class: 'comparison-switch', role: 'group', 'aria-label': 'Home version' },
+        h('button', { type: 'button', 'aria-pressed': view.fixture === 'control', 'aria-controls': 'viewer', onClick: () => showFixture('control') }, 'Before PRD'),
+        h('button', { type: 'button', 'aria-pressed': view.fixture === 'treatment', 'aria-controls': 'viewer', onClick: () => showFixture('treatment') }, 'After PRD')),
+      h('p', { role: 'status' },
+        view.fixture === 'control' ? 'Before: Spotlight below Trending (illustrative).'
+          : view.fixture === 'treatment' ? 'After: Spotlight above Trending.'
+            : 'Showing an edge case. Choose Before or After to compare again.')),
     h('main', { class: 'app', id: 'viewer', tabIndex: -1, 'aria-label': 'StreamLine viewer experience' },
       h('header', { class: 'masthead' }, h('span', { class: 'wordmark' }, 'StreamLine'), h('span', { class: 'sample' }, 'Fictional titles · Demo')),
       screen),
     h('aside', { class: 'panel', id: 'preview', tabIndex: -1, 'aria-labelledby': 'preview-heading' },
       h('h2', { id: 'preview-heading' }, 'Prototype preview'),
-      h('p', null, 'Compare two placements of the same weekly selection. These controls are for review, not part of StreamLine.'),
-      h('label', { htmlFor: 'fixture' }, 'Preview scenario'),
-      h('select', { id: 'fixture', value: view.fixture, onChange: event => setView({ fixture: event.currentTarget.value, screen: 'home', film: null, blocked: false, returnTo: null }) },
-        Object.entries(fixtures).map(([id, fixture]) => h('option', { key: id, value: id }, fixture.label))),
-      h('p', { role: 'status' }, fixtures[view.fixture].description),
+      h('p', null, 'Before models the current Home arrangement; the exact production order hasn’t been verified. Both versions use the same weekly picks.'),
+      h('label', { htmlFor: 'fixture' }, 'Preview an edge case'),
+      h('select', { id: 'fixture', value: ['empty', 'unavailable'].includes(view.fixture) ? view.fixture : '', onChange: event => showFixture(event.currentTarget.value) },
+        h('option', { value: '', disabled: true }, 'Choose an edge case'),
+        ...['empty', 'unavailable'].map(id => h('option', { key: id, value: id }, fixtures[id].label))),
+      h('p', null, fixtures[view.fixture].description),
       h('div', { class: 'preview-links' },
         h('a', { href: '#viewer' }, 'View the phone preview'),
         h('a', { href: 'spotlight-prd.md' }, 'Read the PRD'))));
