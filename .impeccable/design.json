@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T12:03:27+01:00",
+  "title": "Design System: The Repertory Programme",
+  "extensions": {
+    "colorMeta": {
+      "programme-ink": {
+        "role": "primary",
+        "displayName": "Programme Ink",
+        "tonalRamp": ["oklch(15% 0.015 275)", "oklch(27% 0.033 275)", "oklch(39% 0.048 275)", "oklch(51% 0.060 275)", "oklch(63% 0.060 275)", "oklch(75% 0.048 275)", "oklch(87% 0.033 275)", "oklch(95% 0.015 275)"]
+      },
+      "ticket-amber": {
+        "role": "secondary",
+        "displayName": "Ticket Amber",
+        "tonalRamp": ["oklch(15% 0.029 80)", "oklch(27% 0.053 80)", "oklch(39% 0.078 80)", "oklch(51% 0.102 80)", "oklch(63% 0.124 80)", "oklch(75% 0.099 80)", "oklch(87% 0.068 80)", "oklch(95% 0.031 80)"]
+      },
+      "cut-red": {
+        "role": "tertiary",
+        "displayName": "Cut Red",
+        "tonalRamp": ["oklch(15% 0.030 30)", "oklch(27% 0.069 30)", "oklch(39% 0.100 30)", "oklch(51% 0.125 30)", "oklch(63% 0.125 30)", "oklch(75% 0.100 30)", "oklch(87% 0.068 30)", "oklch(95% 0.024 30)"]
+      },
+      "programme-stock": {
+        "role": "neutral",
+        "displayName": "Programme Stock",
+        "tonalRamp": ["oklch(15% 0.005 100)", "oklch(27% 0.010 100)", "oklch(39% 0.015 100)", "oklch(51% 0.019 100)", "oklch(63% 0.019 100)", "oklch(75% 0.015 100)", "oklch(87% 0.010 100)", "oklch(95% 0.005 100)"]
+      },
+      "muted-ink": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "tonalRamp": ["oklch(15% 0.013 277)", "oklch(27% 0.028 277)", "oklch(39% 0.041 277)", "oklch(51% 0.051 277)", "oklch(63% 0.051 277)", "oklch(75% 0.041 277)", "oklch(87% 0.028 277)", "oklch(95% 0.013 277)"]
+      },
+      "paper-rule": {
+        "role": "neutral",
+        "displayName": "Paper Rule",
+        "tonalRamp": ["oklch(15% 0.003 112)", "oklch(27% 0.006 112)", "oklch(39% 0.009 112)", "oklch(51% 0.011 112)", "oklch(63% 0.011 112)", "oklch(75% 0.009 112)", "oklch(87% 0.006 112)", "oklch(95% 0.003 112)"]
+      },
+      "reverse-rule": {
+        "role": "neutral",
+        "displayName": "Reverse Rule",
+        "tonalRamp": ["oklch(15% 0.009 278)", "oklch(27% 0.020 278)", "oklch(39% 0.030 278)", "oklch(51% 0.037 278)", "oklch(63% 0.037 278)", "oklch(75% 0.030 278)", "oklch(87% 0.020 278)", "oklch(95% 0.003 278)"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Document title." },
+      "headline": { "displayName": "Headline", "purpose": "Decision and section headings." },
+      "title": { "displayName": "Title", "purpose": "Short headings in the reading column." },
+      "body": { "displayName": "Body", "purpose": "Prose and supporting UI text." },
+      "label": { "displayName": "Publication Label", "purpose": "Publication identifiers in the ruled masthead." },
+      "metric": { "displayName": "Ticket Metric", "purpose": "Featured measurement in tabular figures." }
+    },
+    "breakpoints": [
+      { "name": "narrow", "value": "42rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Decision Panel",
+      "kind": "card",
+      "refersTo": "decision-panel",
+      "description": "Reversed lead panel with supporting evidence hidden behind a native disclosure.",
+      "html": "<section class=\"ds-decision\"><h2>Put the picks where new viewers start.</h2><p>Test making the existing weekly picks more visible on the first mobile Home visit.</p><details><summary>Why A1 goes first</summary><p>The reported churn gap is observational, not the expected test lift.</p></details></section>",
+      "css": ".ds-decision { background:var(--ink,#232849); color:var(--paper,#f8f6e8); padding:clamp(1.2rem,3vw,2.25rem); font:1rem/1.6 var(--body,system-ui,sans-serif); } .ds-decision h2 { font:700 clamp(1.9rem,4vw,3rem)/1.06 var(--display,Manrope,'Avenir Next','Trebuchet MS',sans-serif); letter-spacing:-.035em; max-width:19ch; margin:0 0 .65rem; } .ds-decision p { max-width:62ch; margin:0 0 .75rem; } .ds-decision details { border-top:1px solid #8e92ab; margin-top:1.15rem; } .ds-decision details p { padding-bottom:.95rem; margin-bottom:0; } .ds-decision summary { box-sizing:border-box; cursor:pointer; min-height:2.75rem; padding:.65rem 0; font-weight:700; } .ds-decision summary::marker { color:currentColor; } .ds-decision summary:hover { text-decoration:underline; text-underline-offset:.2em; } .ds-decision summary:focus-visible { outline:3px solid currentColor; outline-offset:4px; } @media (max-width:42rem) { .ds-decision { padding:1rem; line-height:1.45; } .ds-decision details { margin-top:.75rem; } }"
+    },
+    {
+      "name": "Evidence Ticket",
+      "kind": "card",
+      "refersTo": "evidence-ticket",
+      "description": "Amber measurement panel: a dashed rule separates the stacked target and guardrail, and a column gap separates them on narrow screens.",
+      "html": "<aside class=\"ds-ticket\" aria-labelledby=\"ds-ticket-target\"><div><h2 id=\"ds-ticket-target\">Day 30 paid retention</h2><p><strong class=\"ds-ticket-metric\">+5 pp</strong> minimum target vs current mobile Home, not a forecast.</p></div><hr><p><strong>Protect Continue Watching.</strong> Rule out a decline of 1 percentage point or more in the resume rate.</p></aside>",
+      "css": ".ds-ticket { background:var(--amber,#e9b65a); color:var(--ink,#232849); align-self:stretch; padding:clamp(1.2rem,3vw,2.25rem); font:1rem/1.6 var(--body,system-ui,sans-serif); } .ds-ticket h2 { font:750 1rem/1.4 var(--body,system-ui,sans-serif); letter-spacing:.015em; margin:0 0 .65rem; } .ds-ticket p { margin:0 0 .75rem; max-width:72ch; } .ds-ticket p:last-child { margin-bottom:0; } .ds-ticket-metric { display:block; font:780 clamp(2.5rem,6vw,4rem)/1.08 var(--display,Manrope,'Avenir Next','Trebuchet MS',sans-serif); letter-spacing:-.04em; font-variant-numeric:tabular-nums; } .ds-ticket hr { border:0; border-top:1px dashed var(--ink,#232849); margin-block:1rem; } @media (max-width:42rem) { .ds-ticket { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; padding:1rem; line-height:1.45; } .ds-ticket hr { display:none; } .ds-ticket > p { align-self:center; } }"
+    },
+    {
+      "name": "Phase Navigation",
+      "kind": "nav",
+      "refersTo": "phase-navigation",
+      "description": "Ruled, wrapping strip of underlined in-page links with muted phase numbers.",
+      "html": "<nav class=\"ds-phases\" aria-label=\"Roadmap sections\"><a href=\"#now\"><span aria-hidden=\"true\">01</span> Now</a><a href=\"#next\"><span aria-hidden=\"true\">02</span> Next</a><a href=\"#later\"><span aria-hidden=\"true\">03</span> Later</a><a href=\"#cut\"><span aria-hidden=\"true\">04</span> Cut</a><a href=\"#scoring\">Scoring</a></nav>",
+      "css": ".ds-phases { display:flex; flex-wrap:wrap; gap:0 clamp(.5rem,3.3vw,2.5rem); border-block:1px solid var(--rule,#a4a59d); padding:.2rem 0; color:var(--ink,#232849); font:750 1rem/1.6 var(--body,system-ui,sans-serif); font-variant-numeric:tabular-nums; } .ds-phases a { display:inline-flex; align-items:center; min-height:2.75rem; padding:0 .35rem; color:inherit; text-decoration:underline; text-underline-offset:.22em; } .ds-phases a:hover { text-decoration-thickness:.16em; } .ds-phases a:focus-visible { outline:3px solid currentColor; outline-offset:4px; } .ds-phases span { margin-right:.4rem; color:var(--muted,#505574); font-size:.75rem; } @media (max-width:42rem) { .ds-phases { gap:0 .45rem; } .ds-phases span { display:none; } }"
+    },
+    {
+      "name": "Scored Disclosure Row",
+      "kind": "custom",
+      "refersTo": "disclosure-row",
+      "description": "Native disclosure with a fine bottom rule and muted, nonwrapping score.",
+      "html": "<details class=\"ds-feature\"><summary>A3 · Hidden Gem Badge <span>V3 / E2</span></summary><p>Validate what qualifies before building a badge.</p></details>",
+      "css": ".ds-feature { border-bottom:1px solid var(--rule,#a4a59d); color:var(--ink,#232849); font:1rem/1.6 var(--body,system-ui,sans-serif); } .ds-feature summary { box-sizing:border-box; cursor:pointer; min-height:2.75rem; padding:.65rem 0; font-weight:700; } .ds-feature summary::marker { color:currentColor; } .ds-feature summary:hover { text-decoration:underline; text-underline-offset:.2em; } .ds-feature summary:focus-visible { outline:3px solid currentColor; outline-offset:4px; } .ds-feature span { color:var(--muted,#505574); white-space:nowrap; font-size:.84rem; font-weight:750; font-variant-numeric:tabular-nums; margin-left:.55rem; } .ds-feature p { max-width:72ch; margin:0; padding-bottom:.95rem; } @media (max-width:42rem) { .ds-feature span { margin-left:.3rem; } }"
+    },
+    {
+      "name": "Cut List Disclosure",
+      "kind": "custom",
+      "refersTo": "cut-disclosure",
+      "description": "Section-level native disclosure with red reserved for its heading, marker, and top rule.",
+      "html": "<details class=\"ds-cut\"><summary><h2>Cut list</h2></summary><p>These items are outside the current initiative.</p></details>",
+      "css": ".ds-cut { border-top:2px solid var(--cut,#963b2f); padding-top:1rem; color:var(--ink,#232849); font:1rem/1.6 var(--body,system-ui,sans-serif); } .ds-cut > summary { box-sizing:border-box; color:var(--cut,#963b2f); cursor:pointer; min-height:2.75rem; padding:.65rem 0; font-weight:700; } .ds-cut > summary::marker { color:currentColor; } .ds-cut > summary:hover { text-decoration:underline; text-underline-offset:.2em; } .ds-cut > summary:focus-visible { outline:3px solid currentColor; outline-offset:4px; } .ds-cut h2 { display:inline; color:var(--cut,#963b2f); font:700 clamp(1.9rem,4vw,3rem)/1.06 var(--display,Manrope,'Avenir Next','Trebuchet MS',sans-serif); letter-spacing:-.035em; margin:0 0 .65rem; } .ds-cut p { max-width:72ch; margin:0; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Repertory Programme",
+    "overview": "The surface reads like a printed repertory programme: warm stock, dense navy type, and rules that divide the page without boxing in the text. A broad headline and a pair of solid panels establish hierarchy before the page narrows into a reading column.\n\nThe rhythm alternates between generous breaks between sections and compact rows within them. Supporting evidence opens in place, keeping its relationship to the text that introduced it.",
+    "keyCharacteristics": [
+      "Warm stock and navy ink, with amber for evidence and red for cuts.",
+      "Tight display type above open, readable body copy.",
+      "Square panels, ruled sections, and native disclosures."
+    ],
+    "rules": [
+      { "name": "The Evidence Ticket Rule", "body": "Put measurement in navy on amber. Separate a stacked target and guardrail with a dashed rule; when they sit side by side, use the column gap instead. Keep structural rules solid elsewhere.", "section": "colors" },
+      { "name": "The Tabular Numbers Rule", "body": "Use tabular numerals for phase numbers, scores, the featured metric, and scoring tables.", "section": "typography" },
+      { "name": "The Tonal Layers Rule", "body": "Keep surfaces flat and shadowless. Use solid navy and amber fields, reversed text, and rules to establish hierarchy rather than simulated lift.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use solid rules to separate sections and reserve the dashed rule for the stacked ticket.",
+      "Do keep links underlined and preserve visible keyboard focus.",
+      "Do use native disclosure markers for evidence that opens in place."
+    ],
+    "donts": [
+      "Don't use cut red for routine scores or navigation.",
+      "Don't use shadows or rounded cards to distinguish the decision and evidence panels.",
+      "Don't squeeze wide scoring tables into the reading measure; scroll them within it."
+    ]
+  }
+}
