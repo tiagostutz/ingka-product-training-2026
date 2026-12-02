@@ -6,9 +6,9 @@
 
 ## Responses
 
-- **The "Now" feature I'm scoping (name + one-line core description):** _(not filled in)_
-- **My finalized Must-Haves (after overriding the AI):** _(not filled in)_
-- **What I demoted from Must → Should/Won't, and why:** _(not filled in)_
-- **One thing my PRD makes explicit that a vague brief would have missed:** _(not filled in)_
-- **Where the prototype revealed a gap in my PRD logic (what I updated):** _(not filled in)_
-- **My shareable prototype URL:** _(not filled in)_
+- **The "Now" feature I'm scoping (name + one-line core description):** A1 — Spotlight Curated Rail. Move the existing weekly picks higher on the first mobile Home visit for new paid subscribers likely to become Wanderers. See the [simplified PRD](spotlight-prd.md).
+- **My finalized Must-Haves:** Keep Continue Watching unchanged, use the same Spotlight titles and editor notes in both placements, and let viewers open a pick and simulate playback. Handle missing picks and unavailable titles without breaking Home. Keep navigation keyboard-accessible and preview state local.
+- **What I demoted from Must → Should/Won't, and why:** A second week of picks is a Should: one sample week is enough to check the flow. AI explanations, badges, email, personalisation and filters are Won't for this sprint: they add new variables to a placement test.
+- **One thing my PRD makes explicit that a vague brief would have missed:** In the treatment, put Spotlight after Continue Watching and before Trending; in the control concept, reverse only Spotlight and Trending. Verify the actual production Home order before committing to that design.
+- **Where the prototype revealed a gap in my PRD logic (what I updated):** Returning to Home isn't recovery if every pick leads to the same failure. The unavailable-title scenario now blocks one title, keeps the viewer on its detail screen, and lets them return and successfully choose a different film. The PRD now requires a viable retry path.
+- **My shareable prototype URL:** No hosted preview on the private repository. Use the [working-flow screenshot](spotlight-prototype-flow.png) or open [`spotlight-prototype.html`](spotlight-prototype.html) from a local checkout for the clickable demo.
