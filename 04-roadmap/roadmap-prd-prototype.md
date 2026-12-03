@@ -8,29 +8,38 @@
 
 **Decision: build the first Spotlight rail for a controlled mobile launch, not a full rollout.** Discovery gives us a reason to try a short list of editor-picked films; it does not tell us how many viewers will use it or whether they will stay subscribed. [Launch hypothesis and success metrics](../03-analytics/spotlight-first-launch-hypothesis-and-metrics.md).
 
+[Open the interactive first-launch roadmap](spotlight-roadmap.html) · [Roadmap screenshot](spotlight-roadmap.png)
+
 | Phase | Decision |
 |---|---|
 | **Now** | **A1 — Spotlight Curated Rail.** Build a mobile Home rail with two playable catalogue films, short editor notes and a weekly refresh. Start with one supported market, app versions and an editorial owner. Ship assignment, events, a traffic gate and a kill switch as part of A1, not as optional follow-up work. |
 | **Next** | Diagnose supply and render failures among treatment accounts first. If viewport reach is low among healthy treatment renders, test placement. If viewers see playable picks but still lack a reason to choose, test editor notes on vs off. Investigate start-to-watch drop-off only if the funnel shows it; investigate Continue Watching separately if its guardrail fails. Fix measurement or sizing before acting on an inconclusive result. Consider A3 only if viewers need a clearer signal that a title is an overlooked pick. |
 | **Later** | Revisit A4–A7 when research identifies a specific gap: intent for mood entry, taste fit for a personalised queue, return visits for email, or trust for curator profiles. |
-| **Cut** | No A8–A10 in this launch plan. Reopen only if new evidence ties those ideas to the problem. |
+| **Cut** | A2 as written (AI-personalised explanations on hover) and A8–A10. Reopen only if new evidence ties those versions to the problem. |
+
+### Proposed first sprint
+
+| A1 work package | What needs to be ready |
+|---|---|
+| **Build the rail and publish picks** | Two distinct, playable catalogue films, each with a short editor note. A named owner can refresh the picks weekly. Spotlight appears above Trending in treatment; control has normal Home without Spotlight. Continue Watching stays in place. |
+| **Measure and control the launch** | Stable assignment by account; separate render and actual exposure events; a traffic gate, live safety monitoring, and a tested kill switch. Compare the share of all assigned accounts that actively watch one film on mobile for at least five minutes within 24 hours of assignment. Count all entry points and exclude films played in the past 90 days. |
 
 ### Effort × value
 
-Scores range from 1 (low) to 5 (high). Value is relevance to first-launch discovery; effort includes operations, dependencies and measurement. These are prioritisation judgments, not engineering estimates. No low-effort idea delivers the core test by itself.
+Starting scores come from the original shortlist. The launch scores reflect the new scope: value is relevance to first-launch discovery; effort includes operations, dependencies and measurement. Both use a scale of 1–5, with 4–5 considered high. These are prioritisation judgments, not engineering estimates. A1 moves from **quick win** to **big bet** because creating the rail, publication process and test controls is more work than repositioning a rail. No low-effort idea delivers the core test by itself.
 
-| Backlog card | Value / effort | Decision and reason |
-|---|---:|---|
-| A1 · Spotlight Curated Rail | 5 / 4 | **Now, big bet.** Directly tests the problem. The rail, repeatable editorial supply and safe comparison all need to be created. |
-| A2 · Why You'll Love This | 2 / 4 | **Cut as written.** Personalised AI on hover adds cost and a desktop interaction. A short human note is already part of A1; a note-off test is cheaper and answers whether it helps. |
-| A3 · Hidden Gem Badge | 2 / 2 | **Next, conditional.** A small test later, not a reason to delay the rail or claim that a film is undiscovered. |
-| A4 · Mood-Based Entry Point | 3 / 4 | **Later.** Could help viewers with a specific mood; requires tagging and introduces another path. |
-| A5 · Personalized Spotlight Queue | 3 / 4 | **Later.** First learn whether one editorial list helps and where taste mismatches matter. |
-| A6 · Spotlight Digest Email | 2 / 3 | **Later.** One interview supports curation, not email as the best StreamLine channel. Consent and delivery add work. |
-| A7 · Curator Profiles | 2 / 5 | **Later.** Test whether a short note builds enough trust before creating profiles and following. |
-| A8 · Watch Party | 1 / 5 | **Cut.** Social viewing does not address the first choice. |
-| A9 · Advanced Filter Engine | 2 / 4 | **Cut.** Helps users narrow a catalogue, but adds choices rather than offering a few good starting points. |
-| A10 · Offline Download | 1 / 5 | **Cut.** Offline viewing is not the observed discovery problem. |
+| Backlog card | Starting V / E | Launch V / E | Quadrant | Phase and reason |
+|---|---:|---:|---|---|
+| A1 · Spotlight Curated Rail | 4 / 2 | 5 / 4 | Big bet | **Now.** Create the rail, repeatable editorial supply and a safe comparison. |
+| A2 · Why You'll Love This | 3 / 4 | 2 / 4 | Time sinker | **Cut as written.** Test the human note if needed; don't build AI on hover. |
+| A3 · Hidden Gem Badge | 3 / 2 | 2 / 2 | Fill-in | **Next, conditional.** Wait for evidence that people need a badge before adding one. |
+| A4 · Mood-Based Entry Point | 3 / 4 | 3 / 4 | Time sinker | **Later.** Catalogue tagging and a new path need stronger evidence. |
+| A5 · Personalized Spotlight Queue | 4 / 4 | 3 / 4 | Time sinker | **Later.** Validate a shared list before building a personal queue. |
+| A6 · Spotlight Digest Email | 4 / 2 | 2 / 3 | Fill-in | **Later.** Consent and delivery add effort; demand for email is unproven. |
+| A7 · Curator Profiles | 2 / 5 | 2 / 5 | Time sinker | **Later.** Test whether a short note builds enough trust before creating profiles and following. |
+| A8 · Watch Party | 2 / 5 | 1 / 5 | Time sinker | **Cut.** Social viewing does not address the first choice. |
+| A9 · Advanced Filter Engine | 2 / 3 | 2 / 4 | Time sinker | **Cut.** Filters help deliberate search, not choosing from a few good starting points. |
+| A10 · Offline Download | 1 / 5 | 1 / 5 | Time sinker | **Cut.** Offline viewing does not address the observed choice problem. |
 
 ### Launch gates
 
@@ -46,4 +55,4 @@ The [first-launch PRD](spotlight-prd.md) defines the product and rollout control
 
 ## Wireframes / prototype
 
-A first-launch prototype has not been built. The [interactive roadmap](spotlight-roadmap.html) and its [screenshot](spotlight-roadmap.png) show the completed **placement study**, not this launch plan.
+A first-launch product prototype has not been built. The interactive page above is the roadmap, not a product demo. The [completed placement study](https://github.com/tiagostutz/ingka-product-training-2026/blob/4637dc951a04d26281da3bfe9f7a7053a281dee7/04-roadmap/roadmap-prd-prototype.md) remains available on `main`.

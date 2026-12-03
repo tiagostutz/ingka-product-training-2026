@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6e8">
-  <title>The Spotlight roadmap · StreamLine</title>
+  <title>The first Spotlight launch · StreamLine roadmap</title>
   <style>
     /*
 Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
@@ -199,7 +199,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <span>Module 4 · Lab 1</span>
     </header>
     <main id="main">
-      <h1>The Spotlight<br>roadmap.</h1>
+      <h1>The Spotlight<br>launch roadmap.</h1>
       <nav class="phases" aria-label="Roadmap sections">
         <a href="#now"><span class="count" aria-hidden="true">01</span> Now</a>
         <a href="#next"><span class="count" aria-hidden="true">02</span> Next</a>
@@ -210,22 +210,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
       <section id="now" class="lead" aria-labelledby="decision">
         <div class="decision">
-          <h2 id="decision">Put the picks where new viewers start.</h2>
-          <p class="tag">Now · A1 Spotlight Curated Rail <span class="score">V5 / E3</span></p>
-          <p>Test more visible weekly picks and editor notes on the first mobile Home visit for new paid subscribers likely to become Wanderers.</p>
-          <p>Month 1 loses the most subscribers. Wanderers show the biggest observed churn gap by Spotlight exposure.</p>
+          <h2 id="decision">Build Spotlight. Test it before expanding.</h2>
+          <p class="tag">Now · A1 Spotlight Curated Rail <span class="score">V5 / E4</span></p>
+          <p>Give existing paid mobile viewers two editor-picked films a week, each with a short reason to watch. Start in one market with supported app versions.</p>
+          <p>Compare the new rail with normal Home without Spotlight. Keep Continue Watching where it is.</p>
           <details>
             <summary>Why A1 goes first</summary>
-            <p>UXR-04 watches both films a rival hand-picks each week. In the mobile funnel, only 11% reach a 30+ minute session, down from 19%. Month 1 is the largest retention drop. Wanderers are 41% of subscribers and the reported churn gap between exposed and non-exposed Wanderers was 22 percentage points. That gap is observational; it is not the expected test lift, and we don't know the interview participant's segment.</p>
+            <p>One viewer abandoned a long browse. Another watched both films a rival hand-picked each week. That supports testing a short list from our existing catalogue, not assuming it will reduce cancellations. A1 is a big bet: we need to create the rail, supply fresh picks, and run a reliable comparison.</p>
           </details>
         </div>
         <aside class="ticket" aria-labelledby="target">
           <div>
-            <h2 id="target">Day 30 paid retention</h2>
-            <p><strong class="target">+5 pp</strong> minimum target vs current mobile Home, not a forecast.</p>
+            <h2 id="target">Qualified discovery</h2>
+            <p><strong class="target">5 min</strong> of active mobile playback of one film within 24 hours of assignment. Count all assigned accounts and any entry point. Exclude films played in the past 90 days.</p>
           </div>
           <hr>
-          <p><strong>Protect Continue Watching.</strong> Rule out a drop of 1 pp or more in resumes.</p>
+          <p><strong>Protect Continue Watching.</strong> Agree on the acceptable resume loss before enrolment. Read Day 30 paid retention separately.</p>
         </aside>
       </section>
 
@@ -234,30 +234,34 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <h2 id="test">Proposed first sprint</h2>
           <div class="notes">
             <div>
-              <h3>One change on Home</h3>
-              <p>Reuse Spotlight and its editorial selection. Keep the rest of Home, including Continue Watching, in place. Randomise by account against the current experience.</p>
-              <h3>One measurement setup</h3>
-              <p>Back-test a pre-assignment Wanderer rule, confirm the required sample for retention and the guardrail, then verify assignment, exposure, subscription status, and resume events. If we can't reuse the necessary components or measure the test, don't commit the sprint.</p>
+              <h3>Build the rail and publish picks</h3>
+              <p>Add Spotlight above Trending without moving existing rows relative to each other. Name an editorial owner, check rights and playability, and rehearse a weekly refresh. Omit the rail if no picks are playable.</p>
+              <h3>Measure and control the launch</h3>
+              <p>Keep assignment stable by account and log renders and actual views separately. Start with a small share of eligible traffic. Monitor safety as events arrive and verify a kill switch that restores normal Home without a deploy.</p>
             </div>
             <div>
               <h3>Build and readout are separate</h3>
-              <p>Course planning constraint: two engineers, one designer, a three-week build window. Engineering still needs to confirm the scope fits. Proposed readout: four weeks of enrolment plus 30 days of follow-up for the last enrollee, subject to confirming sample size.</p>
-              <h3>Go only if both conditions pass</h3>
-              <p>Retention improves by at least 5 points with its 95% confidence interval above zero; the guardrail's 95% lower confidence bound is above −1 point. First-week 30+ minute mobile session reach is diagnostic, not a rollout criterion or watch time.</p>
+              <p>Plan for two engineers, one designer, and three build weeks, subject to sizing. Start enrolment only after a publication and rollback rehearsal. Confirm sample and duration from current-Home data, covering at least two weekly selections.</p>
+              <h3>Expand only if both gates pass</h3>
+              <p>Require the agreed lift in qualified discovery and rule out the agreed loss in resumes. Ramp for safety, not because early results look good. <a href="../03-analytics/spotlight-first-launch-hypothesis-and-metrics.md">See the decision rule.</a></p>
             </div>
           </div>
         </section>
 
         <section id="next" class="block lane" aria-labelledby="next-heading">
           <h2 id="next-heading">Next</h2>
-          <p>Investigate only if people see Spotlight but still struggle to choose. Neither item is committed.</p>
+          <p>Check that picks are playable and the rail renders first. Test one change at a time; nothing here is committed.</p>
           <details class="feature">
-            <summary>A2 · “Why You’ll Love This” <span class="score">V2 / E4</span></summary>
-            <p>The coursework card proposes AI-personalised explanations on hover. Mobile needs a different interaction, and A1 already presents editorial notes. First isolate whether explaining a pick helps; don't assume AI is needed.</p>
+            <summary>Placement · if few viewers see a healthy rail</summary>
+            <p>Use viewport exposure among treatment accounts whose rail rendered. Compare two positions while keeping the picks and notes the same.</p>
           </details>
           <details class="feature">
-            <summary>A3 · Hidden Gem Badge <span class="score">V3 / E2</span></summary>
-            <p>Could help viewers spot overlooked films, but the snapshots don't show that a badge improves choice or retention. Validate what qualifies before building it.</p>
+            <summary>Editor notes · if viewers still lack a reason to choose</summary>
+            <p>Compare the same picks with and without the short note. No personalised AI or hover interaction is needed.</p>
+          </details>
+          <details class="feature">
+            <summary>A3 · Hidden Gem Badge <span class="score">V2 / E2</span></summary>
+            <p>Consider it only if viewers need a clearer sign that a title is overlooked. Define what qualifies before building it.</p>
           </details>
         </section>
 
@@ -269,11 +273,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </details>
           <details class="feature">
             <summary>A5 · Personalized Spotlight Queue <span class="score">V3 / E4</span></summary>
-            <p>UXR-02 shows repetition can frustrate viewers. It doesn't show an AI-ranked queue helps new subscribers, who may not yet have much viewing history.</p>
+            <p>Repetition can frustrate viewers. First find out whether a shared editorial list helps and whether taste fit is the problem that remains.</p>
           </details>
           <details class="feature">
-            <summary>A6 · Spotlight Digest Email <span class="score">V3 / E3</span></summary>
-            <p>One former subscriber uses a rival's editorial email. That doesn't establish demand for personalised email from StreamLine. Explore it separately if in-app reach is still a problem.</p>
+            <summary>A6 · Spotlight Digest Email <span class="score">V2 / E3</span></summary>
+            <p>One viewer's workaround supports curation, not email as the best channel. Revisit only if viewers need a reason to return and the team can handle consent and delivery.</p>
           </details>
           <details class="feature">
             <summary>A7 · Curator Profiles <span class="score">V2 / E5</span></summary>
@@ -283,7 +287,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         <details id="cut" class="block lane cut">
           <summary><h2>Cut list</h2></summary>
-          <p>No social viewing, catalogue filtering overhaul, or offline playback project in this retention initiative. Cutting these cards doesn't mean the related problems don't matter.</p>
+          <p>Don't build these versions for the first launch. Reopen them only if evidence ties them to the discovery problem.</p>
+          <details class="feature">
+            <summary>A2 · “Why You’ll Love This” <span class="score">V2 / E4</span></summary>
+            <p>Cut the AI-personalised hover card as written. A1 already includes a short human note, which we can test independently if needed.</p>
+          </details>
           <details class="feature">
             <summary>A8 · Watch Party <span class="score">V1 / E5</span></summary>
             <p>The Sales request adds synchronised playback and chat without addressing the observed struggle to choose a film.</p>
@@ -300,8 +308,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         <section id="scoring" class="block lane" aria-labelledby="score-heading">
           <h2 id="score-heading">How the scores changed</h2>
-          <p>Initial quick-win candidates: <strong>A1</strong> reuses the rail, <strong>A2</strong> addresses uncertainty at the point of choice, and <strong>A3</strong> could be a small discovery aid. The only candidate to stay in Now was the bounded A1 test. The two work packages above are parts of that test, not extra features.</p>
-          <p>Value is expected relevance to Day 30 paid retention, not a predicted lift. Effort scores are provisional coursework ratings, not engineering estimates: 1 is days, 5 is months or high complexity. Scores 4–5 count as high on either axis. Planned phases also consider evidence, dependencies and the cost of testing two changes at once.</p>
+          <p><strong>A1 looked like a quick win if it reused a rail.</strong> For a first launch it is a big bet: the rail, weekly editorial process and experiment controls do not yet exist as a package. A2 as written is cut; A3 can wait.</p>
+          <p>Starting scores are the original shortlist ratings, not launch evidence. Final scores rate relevance to first-launch discovery and delivery effort, on a scale from 1 to 5. Scores 4–5 count as high. These are prioritisation judgments, not engineering estimates.</p>
           <details>
             <summary>Compare the baseline and final scores for all ten cards</summary>
             <div class="scroll" tabindex="0" role="region" aria-label="Scoring table">
@@ -309,28 +317,29 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <caption>Value / Effort scores and the reason for each decision</caption>
                 <thead><tr><th scope="col">Card</th><th scope="col">Baseline</th><th scope="col">Final</th><th scope="col">Quadrant</th><th scope="col">Phase</th><th scope="col">Decision note</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">A1</th><td>4 / 2</td><td>5 / 3</td><td>Quick win</td><td>Now</td><td>Direct test of early exposure. Segmentation, measurement and setup are real work even when reusing the rail.</td></tr>
-                  <tr><th scope="row">A2</th><td>3 / 4</td><td>2 / 4</td><td>Time sinker</td><td>Next</td><td>Investigate explanation only; the original hover-based AI build is not planned.</td></tr>
-                  <tr><th scope="row">A3</th><td>3 / 2</td><td>3 / 2</td><td>Fill-in</td><td>Next</td><td>May help after exposure; no reason to add it to the placement test.</td></tr>
-                  <tr><th scope="row">A4</th><td>3 / 4</td><td>3 / 4</td><td>Time sinker</td><td>Later</td><td>Mood research is useful; login gating and catalogue tagging need a stronger case.</td></tr>
-                  <tr><th scope="row">A5</th><td>4 / 4</td><td>3 / 4</td><td>Time sinker</td><td>Later</td><td>The cohort comparison doesn't validate personalisation; early subscriber signals may be sparse.</td></tr>
-                  <tr><th scope="row">A6</th><td>4 / 2</td><td>3 / 3</td><td>Fill-in</td><td>Later</td><td>One rival email is not evidence for incremental impact; permissions, delivery and personalisation need sizing.</td></tr>
+                  <tr><th scope="row">A1</th><td>4 / 2</td><td>5 / 4</td><td>Big bet</td><td>Now</td><td>Create the rail, repeatable editorial supply and a safe comparison.</td></tr>
+                  <tr><th scope="row">A2</th><td>3 / 4</td><td>2 / 4</td><td>Time sinker</td><td>Cut as written</td><td>Test the human note if needed; don't build AI on hover.</td></tr>
+                  <tr><th scope="row">A3</th><td>3 / 2</td><td>2 / 2</td><td>Fill-in</td><td>Next, conditional</td><td>Wait for evidence that people need a badge before adding one.</td></tr>
+                  <tr><th scope="row">A4</th><td>3 / 4</td><td>3 / 4</td><td>Time sinker</td><td>Later</td><td>Catalogue tagging and a new path need stronger evidence.</td></tr>
+                  <tr><th scope="row">A5</th><td>4 / 4</td><td>3 / 4</td><td>Time sinker</td><td>Later</td><td>Validate a shared list before building a personal queue.</td></tr>
+                  <tr><th scope="row">A6</th><td>4 / 2</td><td>2 / 3</td><td>Fill-in</td><td>Later</td><td>Consent and delivery add effort; demand for email is unproven.</td></tr>
                   <tr><th scope="row">A7</th><td>2 / 5</td><td>2 / 5</td><td>Time sinker</td><td>Later</td><td>Interest in curation doesn't yet justify profiles and following.</td></tr>
                   <tr><th scope="row">A8</th><td>2 / 5</td><td>1 / 5</td><td>Time sinker</td><td>Cut</td><td>No interview or snapshot connects synchronised watching to the choice problem.</td></tr>
                   <tr><th scope="row">A9</th><td>2 / 3</td><td>2 / 4</td><td>Time sinker</td><td>Cut</td><td>Search intent and faceted filters are different problems; catalogue coverage and browse UI add scope.</td></tr>
-                  <tr><th scope="row">A10</th><td>1 / 5</td><td>1 / 5</td><td>Time sinker</td><td>Cut</td><td>No observed signal for offline viewing in this test audience.</td></tr>
+                  <tr><th scope="row">A10</th><td>1 / 5</td><td>1 / 5</td><td>Time sinker</td><td>Cut</td><td>Offline viewing does not address the observed choice problem.</td></tr>
                 </tbody>
               </table>
             </div>
           </details>
-          <p><strong>Separate reliability work:</strong> keep BUG-1058 (mobile-to-TV watchlist sync) visible as a critical issue, not as evidence that fixing it will move this cohort's retention. Don't bundle it into A1.</p>
+          <p><strong>Separate reliability work:</strong> keep BUG-1058 (mobile-to-TV watchlist sync) visible as a critical issue. A1 tests a supported mobile flow, not cross-device saving.</p>
         </section>
       </div>
     </main>
     <footer class="footer">
       <ul aria-label="Evidence and navigation">
         <li><a href="../02-discovery/ai-synthesis.md">Module 2 · Interviews and bug reports</a></li>
-        <li><a href="../03-analytics/hypothesis-and-metrics.md">Module 3 · Snapshots and hypothesis</a></li>
+        <li><a href="../03-analytics/spotlight-first-launch-hypothesis-and-metrics.md">Module 3 · Launch hypothesis and metrics</a></li>
+        <li><a href="spotlight-prd.md">Module 4 · First-launch PRD</a></li>
         <li><a href="#main">Back to the roadmap</a></li>
       </ul>
     </footer>
