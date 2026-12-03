@@ -51,8 +51,8 @@ Starting scores come from the original shortlist. The launch scores reflect the 
 
 _The key elements of your simplified PRD._
 
-The [first-launch PRD](spotlight-prd.md) defines the prototype scope and production rollout controls.
+The [first-launch PRD](spotlight-prd.md) defines the prototype scope and production rollout controls. The [Lab 2 responses](prd-and-prototype.md) record what the build revealed.
 
 ## Wireframes / prototype
 
-The first-launch product prototype is not part of this publication. The interactive page above is the roadmap, not a product demo. The [completed placement study](https://github.com/tiagostutz/ingka-product-training-2026/blob/4637dc951a04d26281da3bfe9f7a7053a281dee7/04-roadmap/roadmap-prd-prototype.md) remains available in the repository history.
+Open the [first-launch product prototype](spotlight-launch-prototype.html) locally or see the [three-screen capture](spotlight-launch-prototype-flow.png). The [completed placement study](https://github.com/tiagostutz/ingka-product-training-2026/blob/4637dc951a04d26281da3bfe9f7a7053a281dee7/04-roadmap/roadmap-prd-prototype.md) remains available in the repository history.

@@ -46,7 +46,7 @@ Spotlight gives you two films picked by an editor each week, right on mobile Hom
 | M4 | If one pick is unavailable before Home renders, show only the remaining playable pick. If none are available or the selection is missing or expired, omit Spotlight and leave normal Home intact. |
 | M5 | If availability changes at Play, stay on details and show an unavailable message, never success. Back returns to Home without that pick; a playable alternative remains accessible. |
 | M6 | Back preserves the chosen comparison arm. Keyboard-only viewers can reach the same controls and complete both play and resume; returning to Home restores focus to the originating control when it is still available, or to the remaining choices when it isn't. |
-| M7 | Assessor controls outside the three-screen flow switch between control and treatment and select normal picks, one unavailable pick at render, a missing selection, or a failure at Play. Changing the arm or scenario resets the demo to Home and clears the previous result. |
+| M7 | Assessor controls outside the three-screen flow switch between control and treatment and select normal picks, one unavailable pick at render, a missing selection, or a failure at Play. Changing the arm or scenario resets to Home and clears the previous result. Switching between Mobile and Desktop keeps the current screen, arm and scenario. |
 
 ### Smart behaviours
 
