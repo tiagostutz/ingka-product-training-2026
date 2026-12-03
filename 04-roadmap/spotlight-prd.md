@@ -1,18 +1,16 @@
-# Spotlight on first mobile Home — simplified PRD
+# Spotlight: first mobile launch — simplified PRD
 
-**Author:** Tiago Stutz · **Status:** Lab 2 draft for evaluation · **Target:** high-fidelity, clickable mobile web prototype
+**Author:** Tiago Stutz · **Status:** Proposed for a controlled launch
 
 ## Big picture
 
-**Vision.** Help new viewers find a film worth their evening without turning Home into another choice they have to make.
+**Vision.** Help viewers find a film worth their evening without digging through the catalogue.
 
-**Press release (proposed).** New StreamLine subscribers in the Spotlight test will find a short list of films picked by editors on their first mobile Home visit. Each film comes with one line on why it might be worth their evening.
+**Press release (proposed).** StreamLine is testing Spotlight, a small collection of films hand-picked by an editor. Each week, eligible mobile viewers in the test will find two films from the existing catalogue on Home, each with a short reason to watch. Viewers can open a film and play it using the usual player.
 
-The test uses the same weekly selection and titles already on StreamLine. Continue Watching stays in its usual place. We are testing whether more visible picks help people stay subscribed, not claiming they already do.
+**Why now.** Discovery interviews describe repetitive recommendations and abandoned browsing. One viewer used a rival's weekly picks and reported cancelling StreamLine. That is a reason to test fewer, better-explained choices, not a claim about churn or an optimal refresh schedule. [Discovery evidence](../02-discovery/ai-synthesis.md) · [Launch hypothesis and metrics](../03-analytics/spotlight-first-launch-hypothesis-and-metrics.md)
 
-**Why this first.** UXR-04 uses a rival's short editorial selection and reported cancelling StreamLine. Month 1 has the largest observed retention drop; Wanderers represent 41% of subscribers and had the widest observed churn gap by Spotlight exposure. The interviews don't establish segment membership, and the 22-point gap is observational. [Discovery evidence](../02-discovery/ai-synthesis.md) · [Quantitative evidence](../03-analytics/hypothesis-and-metrics.md)
-
-**Production success.** Compare against current mobile Home: **at least +5 percentage points in Day 30 paid retention** with the 95% confidence interval above zero. The **Continue Watching resume rate** guardrail must rule out a decline of 1 point or more. First-week mobile sessions of 30+ minutes are diagnostic, not watch time or a rollout criterion.
+**Who and what ships.** Existing paid accounts that return to mobile Home in one supported market, on verified app versions. Control sees normal Home without Spotlight. Treatment sees the new rail above Trending on the supported Home layout, without moving or changing Continue Watching. The first experiment tests the full feature, not placement, notes or cadence separately.
 
 ## Details
 
@@ -20,60 +18,49 @@ The test uses the same weekly selection and titles already on StreamLine. Contin
 
 | Story | Acceptance criteria |
 |---|---|
-| As a new viewer, I want a short place to start so I don't have to browse the whole catalogue. | Given the treatment and a valid weekly selection, Home shows Spotlight immediately after Continue Watching and before Trending; the control has those same sections with Trending before Spotlight. A pick is openable from its title or artwork. |
-| As an undecided viewer, I want to know why a film was picked so I can tell if it's worth starting. | Given a pick opened from Home, its detail screen shows the same title and editor's note as the card. Play confirms the exact selected film if available. Back returns to the same Home variant. |
-| As a returning viewer with an unfinished film, I want to resume it so I don't have to find it again. | In control, treatment and missing-selection previews, Continue Watching stays in the same position, uses the same action, and opens the confirmation for the unfinished film with its saved position. |
+| As a viewer who doesn't know what to watch, I want a few films to choose from. | Given an enrolled treatment account and a valid selection, Home shows up to two playable picks with a short reason each. Control has no Spotlight rail or placeholder. Other Home rows retain their order. |
+| As an undecided viewer, I want to know why a film was picked and start it easily. | Opening a pick shows the chosen title and same editorial note. Play opens the existing player for that title. If the title is no longer available, the app explains why it can't play and Back returns to Home with the unavailable pick omitted. |
+| As a returning viewer, I want to resume my unfinished film as usual. | In control, treatment and fail-safe Home, Continue Watching displays the usual card in its usual place and Resume uses the existing playback position, without going through Spotlight. |
 
 ### Three screens
 
-| Screen | UI elements |
+| Screen | Product behaviour |
 |---|---|
-| **1. Home (entry)** | StreamLine masthead; fixed Continue Watching row with remaining time and Resume; Spotlight with two mock picks and editor notes; a static Trending shelf to make the placement difference visible. |
-| **2. Film details (feature core)** | Back to Home, artwork, title, genre and runtime, synopsis, the same editorial note, Play; an inline unavailable message if the film cannot play. |
-| **3. Playback confirmation (success)** | The exact title selected, confirmation of a simulated start or resume, saved position only for Resume, and Back to Home. No video plays. |
+| **1. Mobile Home** | Control uses normal Home. Treatment adds Spotlight above Trending where supported. No empty rail or change to Continue Watching. |
+| **2. Film details** | Existing title information, the editor note carried from the selected card, and the usual Play action or an explanation if unavailable. Back returns to Home. |
+| **3. Playback** | The existing player opens the exact film selected. Continue Watching still opens the existing player at the saved position. A future prototype would simulate this screen, not stream video. |
 
 ### Must-have functional rules
 
-| ID | Priority | Observable rule |
-|---|---|---|
-| M1 | Must | Keep Continue Watching first in both variants, with identical card, action and layout. Move only Spotlight relative to Trending. |
-| M2 | Must | Use the same two sample picks, artwork, order and editorial notes in both variants. Each title opens its own details. |
-| M3 | Must | Preserve the selected title and note from Home to details. A successful Play opens confirmation for that exact title. |
-| M4 | Must | Resume opens the same confirmation screen for the unfinished film with its saved timestamp. Neither route starts real playback. |
-| M5 | Must | If the editorial selection is empty or unavailable, omit Spotlight and leave Continue Watching and Trending unchanged. Never insert an empty or fabricated recommendation. |
-| M6 | Must | If the selected film is unavailable at Play, stay on details and show an inline message, never success. Back returns to the same Home, where another available pick can still play. |
-| M7 | Must | Back or Done returns to the selected Home variant. A preview reset clears title and outcome; keyboard-only users can complete both paths. |
-
-### Smart behaviours
-
-| If | Then |
+| ID | Observable rule |
 |---|---|
-| The weekly selection is missing | Show regular Home without a Spotlight placeholder. |
-| The viewer presses Play on an unavailable pick | Stay on details, show the error, and focus **Choose another film**. |
-| The viewer chooses Resume | Go straight to confirmation with the saved position. |
-
-**Technical constraints:** Local `useState` only; no external APIs, login, telemetry or persistence.
+| M1 | Eligible accounts are assigned before the first enrolled mobile Home render, 50/50 across arms within the trial traffic. The same account keeps its arm across visits and supported devices. Unenrolled accounts and control stay on normal Home. |
+| M2 | An editor publishes a versioned selection with two distinct catalogue film IDs, short notes, the supported market and an effective window. Check rights and playability before publication and at render. Refresh weekly with existing publishing tools or a small manual configuration; no new editor application. |
+| M3 | Treatment inserts the accessible rail above Trending without changing Continue Watching or the order of existing rows. The title and note match from card to detail, and Play targets the correct title. |
+| M4 | If one pick loses eligibility or rights, show the remaining playable pick. If none are available or the selection is invalid or expired, omit the rail. Never prolong an expired selection automatically. |
+| M5 | Recheck availability at Play. If it changed after render, stay on details, show an unavailable message and let the viewer return to Home to choose a remaining pick or any usual Home option. |
+| M6 | Record assignment, render or omission, viewport exposure, pick open and play attempt separately. Where applicable, attach experiment ID, variant, selection version and title ID. Both arms use the same authoritative playback and subscription feeds for outcomes; an exposure event is not required for inclusion. |
+| M7 | Authorised operators can limit or pause new enrolment, and can disable Spotlight without a deploy. The kill switch overrides cached treatment and freezes enrolment without resetting assignment. Hide the rail and disable its entry points on already-open and resumed Home within the rollback target, even without navigation or connectivity; expire unverified flag state in time to meet that target. Log operator, change, reason and time. |
+| M8 | The on-call team has a live or near-real-time dashboard for Home latency, playback errors, event freshness, unexpected render/omission rates and assignment balance. Rehearse flag propagation on supported clients, including foreground, resumed and offline Home. Agree alert thresholds, dashboard freshness and rollback time before enrolling customers. |
 
 ## Logistics
 
-**Should, after V1:** Use a second editorial week to test different title lengths. One week is enough to check the placement first.
+**MoSCoW.** **Must:** M1–M8, a named editorial owner and approved packs for the minimum test period. Use weekly publication checkpoints through the enrolment cap; pause new enrolment if the next pack isn't approved by its checkpoint and apply the interruption rules. **Should:** Have a backup editor and a repeatable checklist for rights, notes and weekly handover. **Could:** Add card-level scroll diagnostics if current tooling supports them. **Won't:** AI explanations, badges, email, personalisation, new filters, new content acquisition, TV and watchlist changes, or a new experimentation platform. Assess known playback and cross-device issues separately; the launch only promises a supported mobile flow.
 
-**Won't, this sprint:** AI explanations, badges, email, personalisation, new filters, new content acquisition and TV/watchlist fixes. They change the intervention or don't help check this flow.
+**Decision 1 — Prove the launch package first.** Do not move accounts between arms as early results arrive. Investigate low viewport exposure, note comprehension, or the number of picks in separate follow-up experiments if the first test identifies a problem. Keep the two-pick weekly schedule consistent during the first trial, apart from availability failures.
 
-**Edge cases and truth guard:** Missing picks and blocked playback use the recovery rules above. Fixed fictional fixtures supply all descriptions, availability and viewing history. Never invent a substitute pick or report successful playback when the selected film is unavailable.
+**Decision 2 — Build a safe off switch, not a new platform.** Prefer existing flagging, publishing and event tools. Product owns the experiment decision, Editorial owns publication and rights checks, Engineering/On-call owns flag operation and rollback, and Analytics owns baselines, event reconciliation and the readout. Two engineers, one designer and three build weeks are a planning constraint, not a commitment. If verification or sizing fails, limit supported surface or replan; don't ship an unmeasurable rail.
 
-**Decision 1 — Protect the placement test.** Keep the cards and editorial copy identical. Show Spotlight immediately after Continue Watching in the treatment; use the existing lower slot as the control concept, behind Trending. The exact current production order is unknown; the prototype represents it, it does not document it. Verify the real baseline and the available slot with engineering before implementation; if there is no isolated change that preserves Continue Watching, don't start the experiment.
+**Production success.** Compare qualified discovery across all assigned accounts, protect the Continue Watching resume rate, and read Day 30 paid retention separately after it matures. Safety, data integrity or editorial supply may interrupt enrolment; early efficacy results cannot. Require an internal measurement and rollback rehearsal, a small initial ramp and a scheduled decision using the [launch metrics and eligibility rules](../03-analytics/spotlight-first-launch-hypothesis-and-metrics.md).
 
-**Decision 2 — Keep simulation separate from eligibility.** The preview operator can switch fixtures; a real account cannot choose its arm. Before launch, back-test a pre-assignment Wanderer rule, randomise by account at the first mobile Home visit after the first paid charge, and size for retention and the guardrail. Build planning assumes two engineers, one designer and three weeks. Readout planning assumes four weeks of enrolment and 30 days of follow-up after the last assignment, subject to volume.
+### Proposed prototype evaluation targets
 
-### Prototype evaluation targets
-
-These are proposed usability criteria, not results from participant testing. Use five representative viewers and start each timing from Home after the task is given.
+These are not participant results. Use five representative mobile viewers once a first-launch prototype exists.
 
 | Task | Proposed success criterion |
 |---|---|
-| Find and start a Spotlight pick in the treatment | At least 4 of 5 reach the correct simulated confirmation unaided in 30 seconds. |
-| Understand why the title was picked | At least 4 of 5 can explain one reason from the editorial note without prompting. |
-| Resume an unfinished film | At least 4 of 5 can do it unaided in 10 seconds in each variant, without entering Spotlight. Use counterbalanced order to limit practice effects. |
+| Find and start a Spotlight film | At least 4 of 5 reach the correct simulated player unaided in 30 seconds. |
+| Explain why a title was picked | At least 4 of 5 can give one reason from the note without prompting. |
+| Resume an unfinished film | At least 4 of 5 resume it unaided within 10 seconds on both versions of Home. Counterbalance the order. |
 
-Measure production retention only in the instrumented experiment. Use the prototype to find placement, comprehension and recovery problems.
+The completed placement prototype remains unchanged and is not a demo of this first launch.

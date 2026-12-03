@@ -8,13 +8,15 @@ This is a **template repo**. Click **Use this template → Create a new reposito
 
 ## Deliverables at a glance
 
+On this branch, Modules 3 and 4 describe the proposed **first launch of Spotlight**. The previous placement study and its prototype are preserved. The course template's canonical Module 3 file still contains that study; use the first-launch file linked below for this branch.
+
 | # | Deliverable | Module | Status | File |
 |---|---|---|---|---|
 | 1 | **Strategic Discovery Map** (groundwork) | M1 | ☐ | `01-product-thinking/strategic-map.md` |
 | 1 | **Problem Hook & Value Proposition** (+ hypothesis) | M1 | ☐ | `01-product-thinking/problem-hook.md` |
 | 2 | **AI Synthesis**, Product Health & Insights Summary | M2 | ☐ | `02-discovery/ai-synthesis.md` |
 | 2 | **Competitive Analysis & Journey Map** | M2 | ☐ | `02-discovery/competitive-and-journey.md` |
-| 3 | **Hypothesis & Success Metrics** | M3 | ☐ | `03-analytics/hypothesis-and-metrics.md` |
+| 3 | **Hypothesis & Success Metrics** | M3 | ☐ | [Spotlight first-launch hypothesis and metrics](03-analytics/spotlight-first-launch-hypothesis-and-metrics.md) |
 | 4 | **Roadmap, PRD & Prototype** | M4 | ☐ | `04-roadmap/roadmap-prd-prototype.md` |
 | 4 | **PRD & Prototype Sprint** | M4 | ☐ | `04-roadmap/prd-and-prototype.md` |
 | 5 | **Experimentation Plan** | M5 | ☐ | `05-experimentation/experimentation-plan.md` |
@@ -45,7 +47,8 @@ pm-final-project/
 │   ├── ai-synthesis.md                    ← M2 lab 1: product health & insights summary
 │   └── competitive-and-journey.md         ← M2 lab 2: workaround + journey map ★ Deliverable 2
 ├── 03-analytics/
-│   └── hypothesis-and-metrics.md          ← M3: hypothesis + success metrics ★ Deliverable 3
+│   ├── hypothesis-and-metrics.md          ← M3: original placement study
+│   └── spotlight-first-launch-hypothesis-and-metrics.md ← M3: first-launch hypothesis and metrics
 ├── 04-roadmap/
 │   ├── roadmap-prd-prototype.md           ← M4 lab 1: roadmap + prioritization ★ Deliverable 4
 │   └── prd-and-prototype.md               ← M4 lab 2: PRD + prototype

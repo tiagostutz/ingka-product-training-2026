@@ -6,27 +6,44 @@
 
 ## High-level product roadmap
 
-_Future direction, key milestones, and phased execution over time._
-
-[Open the interactive StreamLine Spotlight roadmap](spotlight-roadmap.html) · [Roadmap screenshot](spotlight-roadmap.png)
+**Decision: build the first Spotlight rail for a controlled mobile launch, not a full rollout.** Discovery gives us a reason to try a short list of editor-picked films; it does not tell us how many viewers will use it or whether they will stay subscribed. [Launch hypothesis and success metrics](../03-analytics/spotlight-first-launch-hypothesis-and-metrics.md).
 
 | Phase | Decision |
 |---|---|
-| **Now** | **A1 — Spotlight Curated Rail.** Test making the existing weekly picks more visible on the first mobile Home visit for new paid subscribers likely to become Wanderers. This is one experiment: placement plus the measurement needed to read the result. |
-| **Next** | Investigate **A2 — “Why You’ll Love This”** or **A3 — Hidden Gem Badge** only if people see Spotlight but still struggle to choose. |
-| **Later** | **A4–A7:** mood entry point, personalised queue, digest email, and curator profiles. Revisit when evidence shows which problem remains. |
-| **Cut** | **A8–A10:** Watch Party, Advanced Filter Engine, and Offline Download. None directly addresses the observed choice problem for this test audience. |
+| **Now** | **A1 — Spotlight Curated Rail.** Build a mobile Home rail with two playable catalogue films, short editor notes and a weekly refresh. Start with one supported market, app versions and an editorial owner. Ship assignment, events, a traffic gate and a kill switch as part of A1, not as optional follow-up work. |
+| **Next** | Diagnose supply and render failures among treatment accounts first. If viewport reach is low among healthy treatment renders, test placement. If viewers see playable picks but still lack a reason to choose, test editor notes on vs off. Investigate start-to-watch drop-off only if the funnel shows it; investigate Continue Watching separately if its guardrail fails. Fix measurement or sizing before acting on an inconclusive result. Consider A3 only if viewers need a clearer signal that a title is an overlooked pick. |
+| **Later** | Revisit A4–A7 when research identifies a specific gap: intent for mood entry, taste fit for a personalised queue, return visits for email, or trust for curator profiles. |
+| **Cut** | No A8–A10 in this launch plan. Reopen only if new evidence ties those ideas to the problem. |
 
-The interactive roadmap records the initial quick-win candidates, the two sets of scores for all ten cards, and the reasons for the changes. A1 is conditional on engineering sizing it within a three-week build sprint for two engineers and one designer. The [Module 3 experiment](../03-analytics/hypothesis-and-metrics.md) targets **+5 percentage points in Day 30 paid retention** while ruling out a decline of **1 point or more in Continue Watching**. The build sprint is separate from the experiment window.
+### Effort × value
+
+Scores range from 1 (low) to 5 (high). Value is relevance to first-launch discovery; effort includes operations, dependencies and measurement. These are prioritisation judgments, not engineering estimates. No low-effort idea delivers the core test by itself.
+
+| Backlog card | Value / effort | Decision and reason |
+|---|---:|---|
+| A1 · Spotlight Curated Rail | 5 / 4 | **Now, big bet.** Directly tests the problem. The rail, repeatable editorial supply and safe comparison all need to be created. |
+| A2 · Why You'll Love This | 2 / 4 | **Cut as written.** Personalised AI on hover adds cost and a desktop interaction. A short human note is already part of A1; a note-off test is cheaper and answers whether it helps. |
+| A3 · Hidden Gem Badge | 2 / 2 | **Next, conditional.** A small test later, not a reason to delay the rail or claim that a film is undiscovered. |
+| A4 · Mood-Based Entry Point | 3 / 4 | **Later.** Could help viewers with a specific mood; requires tagging and introduces another path. |
+| A5 · Personalized Spotlight Queue | 3 / 4 | **Later.** First learn whether one editorial list helps and where taste mismatches matter. |
+| A6 · Spotlight Digest Email | 2 / 3 | **Later.** One interview supports curation, not email as the best StreamLine channel. Consent and delivery add work. |
+| A7 · Curator Profiles | 2 / 5 | **Later.** Test whether a short note builds enough trust before creating profiles and following. |
+| A8 · Watch Party | 1 / 5 | **Cut.** Social viewing does not address the first choice. |
+| A9 · Advanced Filter Engine | 2 / 4 | **Cut.** Helps users narrow a catalogue, but adds choices rather than offering a few good starting points. |
+| A10 · Offline Download | 1 / 5 | **Cut.** Offline viewing is not the observed discovery problem. |
+
+### Launch gates
+
+1. **Before building:** confirm an editorial owner, catalogue rights, current-Home event coverage and an existing experiment platform that can meet the PRD requirements. Plan against two engineers, one designer and three build weeks; validate sizing before committing. If a safe test doesn't fit, narrow the supported market or app versions, or replan rather than dropping measurement or rollback.
+2. **Before enrolling:** rehearse publication, verify flags and events with no customer treatment, and agree on the minimum useful lift, guardrail tolerance, trial size and stop thresholds.
+3. **Before expanding:** ramp only for operational safety; use the pre-declared qualified-discovery and Continue Watching decision at readout. Day 30 paid retention is secondary. Trial enrolment and follow-up are separate from the build estimate.
 
 ## PRD snippets
 
 _The key elements of your simplified PRD._
 
-_The top Now item is scoped further in Lab 2: [PRD & Prototype Sprint](prd-and-prototype.md)._
+The [first-launch PRD](spotlight-prd.md) defines the product and rollout controls. [Lab 2 responses](prd-and-prototype.md) record the scope and prototype status.
 
 ## Wireframes / prototype
 
-_A visual or interactive model of your proposed solution._
-
-_The product prototype is a Lab 2 deliverable. The Lab 1 roadmap screenshot is linked above._
+A first-launch prototype has not been built. The [interactive roadmap](spotlight-roadmap.html) and its [screenshot](spotlight-roadmap.png) show the completed **placement study**, not this launch plan.
